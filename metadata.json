@@ -1,0 +1,7 @@
+{
+  "name": "Composer",
+  "description": "A sophisticated AI-powered PRD generator and software architect agent that converts project ideas into comprehensive, execution-ready Markdown documentation.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
