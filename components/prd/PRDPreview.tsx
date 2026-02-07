@@ -2,8 +2,10 @@
 import React, { useState, useEffect, useMemo, memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Button } from './Button';
-import { PRDVersion } from '../types';
+import { Button } from '../ui/Button';
+import { PRDVersion } from '../../types';
+import { cn } from '../../utils/cn';
+import '../../styles/markdown.css';
 
 declare global {
   interface Window {

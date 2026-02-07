@@ -1,0 +1,143 @@
+/* ============================================================
+   FILE: styles/globals.css
+   Using Tailwind CDN from index.html
+   ============================================================ */
+
+:root {
+  /* === BACKGROUNDS === */
+  --bg-void: #0a0a0a;          /* Deepest black - app edges */
+  --bg-primary: #0d0d0d;       /* Main app background */
+  --bg-secondary: #1e1e1e;     /* Chat panel background */
+  --bg-tertiary: #212121;      /* Cards, elevated surfaces */
+  --bg-elevated: #2a2a2a;      /* Hover states, modals */
+  --bg-input: #18181b;         /* Input fields */
+  
+  /* === ACCENT COLORS === */
+  --accent-primary: #6366f1;    /* Indigo - primary actions */
+  --accent-primary-hover: #4f46e5;
+  --accent-primary-muted: rgba(99, 102, 241, 0.15);
+  --accent-primary-glow: rgba(99, 102, 241, 0.4);
+  
+  --accent-success: #22c55e;    /* Green - success states */
+  --accent-success-muted: rgba(34, 197, 94, 0.15);
+  
+  --accent-danger: #ef4444;     /* Red - errors, recording */
+  --accent-danger-muted: rgba(239, 68, 68, 0.15);
+  --accent-danger-glow: rgba(239, 68, 68, 0.4);
+  
+  --accent-warning: #f59e0b;    /* Amber - warnings */
+  
+  /* === TEXT COLORS === */
+  --text-primary: #ececec;      /* Primary text */
+  --text-secondary: #a1a1aa;    /* Muted text */
+  --text-tertiary: #71717a;     /* Disabled, hints */
+  --text-inverse: #0d0d0d;      /* Text on light backgrounds */
+  
+  /* === BORDERS === */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-accent: rgba(99, 102, 241, 0.5);
+  
+  /* === SHADOWS === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 4px 20px rgba(99, 102, 241, 0.3);
+  --shadow-danger: 0 4px 20px rgba(239, 68, 68, 0.3);
+  
+  /* === GRADIENTS === */
+  --gradient-subtle: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+  --gradient-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  
+  /* === Z-INDEX === */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-dropdown: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: padding-box;
+}
+
+/* Utility Classes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Visible */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent-primary-muted);
+  color: var(--text-primary);
+}
