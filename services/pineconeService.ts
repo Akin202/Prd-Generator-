@@ -5,7 +5,7 @@
 // ============================================================
 
 import { httpsCallable } from 'firebase/functions';
-import { isFirebaseConfigured, getFirebaseFunctions } from './firebase';
+import { isFirebaseConfigured, getFirebaseFunctions } from './firebaseService';
 import type { TechStack } from '../types';
 
 export interface RAGQuery {
@@ -46,8 +46,9 @@ export async function queryPRDContext(ragQuery: RAGQuery): Promise<RAGResult> {
     );
 
     return result.data;
-  } catch (error: any) {
-    console.error('[PineconeService] RAG query failed:', error.message || error);
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('[PineconeService] RAG query failed:', errorMessage);
     // Graceful fallback — don't break the app if RAG fails
     return { chunks: [], scores: [] };
   }
@@ -71,8 +72,9 @@ export async function embedAndStorePRD(
     const callable = httpsCallable(functions, 'embedAndStore');
     await callable({ prdContent, metadata });
     console.log('[PineconeService] PRD embedded and stored successfully');
-  } catch (error: any) {
-    console.error('[PineconeService] embedAndStore failed:', error.message || error);
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('[PineconeService] embedAndStore failed:', errorMessage);
     // Non-critical — don't break the flow
   }
 }

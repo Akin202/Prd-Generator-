@@ -4,7 +4,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check, Cpu } from 'lucide-react';
-import { useAppStore } from '../../store/useAppStore';
+import { useAppStore } from '../../stores/useAppStore';
 import { MODEL_CATALOG, PROVIDER_INFO } from '../../utils/constants/api';
 import { ProviderIcon } from './ProviderIcon';
 import { cn } from '../../utils/cn';

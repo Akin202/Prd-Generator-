@@ -9,7 +9,7 @@ export {
   getFirebaseAuth,
   getFirebaseDb,
   getFirebaseFunctions,
-} from './firebase';
+} from './firebaseService';
 
 // Storage
 export { StorageService, storageService } from './storageService';

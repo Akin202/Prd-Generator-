@@ -5,8 +5,14 @@
 // ============================================================
 
 import { MODEL_CATALOG } from '../../utils/constants/api';
+import { withRetry } from '../../utils/withRetry';
 import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage } from './types';
 
+/**
+ * xAI Grok LLM provider implementation.
+ * Uses OpenAI-compatible API format with direct client-side streaming.
+ * Grok supports CORS, so no proxy is needed.
+ */
 export class GrokProvider implements LLMProvider {
   id = 'grok';
   name = 'xAI Grok';
@@ -25,7 +31,7 @@ export class GrokProvider implements LLMProvider {
     try {
       const messages = toGrokMessages(history, text, attachments, systemInstruction);
 
-      const response = await fetch(`${this.baseUrl}/chat/completions`, {
+      const response = await withRetry(() => fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -37,7 +43,7 @@ export class GrokProvider implements LLMProvider {
           temperature,
           stream: true,
         }),
-      });
+      }), { maxRetries: 3, timeoutMs: 60000 });
 
       if (!response.ok) {
         const errorBody = await response.text();
@@ -83,9 +89,10 @@ export class GrokProvider implements LLMProvider {
       }
 
       yield { text: '', isComplete: true };
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('[GrokProvider] Error:', error);
-      yield { text: `❌ Grok Error: ${error?.message || 'Connection failed.'}`, isComplete: true };
+      const message = error instanceof Error ? error.message : 'Connection failed.';
+      yield { text: `❌ Grok Error: ${message}`, isComplete: true };
     }
   }
 }

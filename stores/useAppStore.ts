@@ -5,6 +5,7 @@
 // ============================================================
 
 import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
 import type {
   Message,
   PRDVersion,
@@ -56,6 +57,9 @@ export interface AppState {
   isLoading: boolean;
   isSidebarOpen: boolean;
   isPrdOpen: boolean;
+
+  // Error state
+  error: string | null;
 
   // New: Tech stack & vision
   techStack: TechStack | null;
@@ -116,6 +120,9 @@ export interface AppState {
   togglePrd: () => void;
   setIsPrdOpen: (open: boolean) => void;
 
+  // Error
+  setError: (error: string | null) => void;
+
   // Tech stack & vision
   setTechStack: (stack: TechStack | null) => void;
   setProjectVision: (vision: ProjectVision | null) => void;
@@ -127,30 +134,39 @@ export interface AppState {
 
   // Reset
   resetActiveProject: () => void;
+  reset: () => void;
 }
 
-export const useAppStore = create<AppState>((set, get) => ({
-  // ---- Initial State ----
-  currentUser: null,
-  projects: [],
-  activeProjectId: null,
-  messages: [],
+// ---- Initial State (used for reset) ----
+const initialState = {
+  currentUser: null as AuthUser | null,
+  projects: [] as ProjectMetadata[],
+  activeProjectId: null as string | null,
+  messages: [] as Message[],
   prdContent: '',
-  prdHistory: [],
+  prdHistory: [] as PRDVersion[],
   currentVersionIndex: -1,
-  currentPhase: 'discovery',
+  currentPhase: 'discovery' as ConversationPhase,
   questionCount: 0,
-  geminiHistory: [],
-  prdMetadata: { completedSections: [], questionCount: 0 },
+  geminiHistory: [] as GeminiContent[],
+  prdMetadata: { completedSections: [], questionCount: 0 } as PRDMetadata,
   isLoading: false,
   isSidebarOpen: true,
   isPrdOpen: false,
-  techStack: null,
-  projectVision: null,
-  apiKeys: {},
+  error: null as string | null,
+  techStack: null as TechStack | null,
+  projectVision: null as ProjectVision | null,
+  apiKeys: {} as Record<string, string>,
   selectedProviderId: 'gemini',
   selectedModelId: 'gemini-3-pro-preview',
-  _unsubscribeProjects: null,
+  _unsubscribeProjects: null as (() => void) | null,
+};
+
+export const useAppStore = create<AppState>()(
+  devtools(
+    (set, get) => ({
+  // ---- Initial State ----
+  ...initialState,
 
   // ---- Auth ----
   setCurrentUser: (user: AuthUser | null) => {
@@ -181,6 +197,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           }
         } catch (e) {
           console.error('Failed to initialize with user:', e);
+          set({ error: 'Failed to load projects. Please try again.' });
         }
       };
 
@@ -216,7 +233,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         }
       } catch (e) {
         console.error('Failed to initialize:', e);
-        // Don't auto-create on error either - let user explicitly create
+        set({ error: 'Failed to initialize projects. Please refresh the page.' });
       }
     };
 
@@ -249,6 +266,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         }
       } catch (e) {
         console.error('Load project error:', e);
+        set({ error: 'Failed to load project. Please try again.' });
       }
     };
 
@@ -450,7 +468,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     })),
 
   // ---- UI ----
-  setIsLoading: (loading) => set({ isLoading: loading }),
+  setIsLoading: (loading) => set({ isLoading: loading, error: null }),
   toggleSidebar: () => set(state => ({ isSidebarOpen: !state.isSidebarOpen })),
   setIsSidebarOpen: (open) => set({ isSidebarOpen: open }),
   togglePrd: () => set(state => ({ isPrdOpen: !state.isPrdOpen })),
@@ -469,6 +487,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   setSelectedProvider: (providerId, modelId) =>
     set({ selectedProviderId: providerId, selectedModelId: modelId }),
 
+  // ---- Error ----
+  setError: (error) => set({ error }),
+
   // ---- Reset ----
   resetActiveProject: () => {
     set({
@@ -483,6 +504,12 @@ export const useAppStore = create<AppState>((set, get) => ({
       isPrdOpen: false,
       techStack: null,
       projectVision: null,
+      error: null,
     });
   },
-}));
+
+  reset: () => set(initialState),
+    }),
+    { name: 'app-store' }
+  )
+);

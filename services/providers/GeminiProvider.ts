@@ -7,6 +7,11 @@ import { GoogleGenAI, type GenerateContentResponse, type Content, type Part } fr
 import { MODEL_CATALOG } from '../../utils/constants/api';
 import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage, UnifiedAttachment } from './types';
 
+/**
+ * Google Gemini LLM provider implementation.
+ * Communicates directly with the Gemini API using client-side streaming.
+ * Also handles audio transcription via Gemini's multimodal capabilities.
+ */
 export class GeminiProvider implements LLMProvider {
   id = 'gemini';
   name = 'Google Gemini';
@@ -53,15 +58,16 @@ export class GeminiProvider implements LLMProvider {
       }
 
       yield { text: '', isComplete: true };
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('[GeminiProvider] Stream error:', error);
-      if (error?.message?.includes('API key') || error?.message?.includes('API_KEY')) {
+      const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
+      if (errorMessage.includes('API key') || errorMessage.includes('API_KEY')) {
         yield {
           text: '❌ Gemini API key is missing or invalid. Please check Settings > API Keys.',
           isComplete: true,
         };
       } else {
-        yield { text: `Error: ${error?.message || 'An unexpected error occurred.'}`, isComplete: true };
+        yield { text: `Error: ${errorMessage}`, isComplete: true };
       }
     }
   }
@@ -98,8 +104,9 @@ export class GeminiProvider implements LLMProvider {
       transcript = transcript.replace(/^["']|["']$/g, '');
 
       return transcript.trim();
-    } catch (e: any) {
-      if (e?.message?.includes('API key')) {
+    } catch (e: unknown) {
+      const errorMessage = e instanceof Error ? e.message : 'Unknown transcription error';
+      if (errorMessage.includes('API key')) {
         throw new Error('Gemini API key is missing or invalid. Please check Settings > API Keys.');
       }
       console.error('[GeminiProvider] Transcription error:', e);

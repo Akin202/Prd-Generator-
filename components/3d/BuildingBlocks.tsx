@@ -106,7 +106,7 @@ export const BuildingBlocks: React.FC<{ className?: string }> = ({ className }) 
         <Canvas
           camera={{ position: [3, 2, 5], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
-          style={{ background: 'transparent' }}
+          className="bg-transparent"
         >
           <ambientLight intensity={0.4} />
           <directionalLight position={[5, 5, 5]} intensity={0.8} castShadow />

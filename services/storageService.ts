@@ -5,7 +5,7 @@
 // ============================================================
 
 import { STORAGE_KEYS } from '../utils/constants/storage';
-import { isFirebaseConfigured, getFirebaseDb } from './firebase';
+import { isFirebaseConfigured, getFirebaseDb } from './firebaseService';
 import {
   collection,
   doc,
@@ -148,6 +148,7 @@ class FirestoreBackend {
       );
     } catch (e) {
       console.error(`[Firestore] Failed to save project ${id}:`, e);
+      throw new Error(`Failed to save project: ${e instanceof Error ? e.message : 'Unknown error'}`);
     }
   }
 
@@ -157,6 +158,7 @@ class FirestoreBackend {
       await deleteDoc(docRef);
     } catch (e) {
       console.error(`[Firestore] Failed to delete project ${id}:`, e);
+      throw new Error(`Failed to delete project: ${e instanceof Error ? e.message : 'Unknown error'}`);
     }
   }
 
@@ -176,6 +178,7 @@ class FirestoreBackend {
       });
     } catch (e) {
       console.error(`[Firestore] Failed to create project ${id}:`, e);
+      throw new Error(`Failed to create project: ${e instanceof Error ? e.message : 'Unknown error'}`);
     }
   }
 
@@ -185,6 +188,7 @@ class FirestoreBackend {
       await setDoc(docRef, { name, lastModified: serverTimestamp() }, { merge: true });
     } catch (e) {
       console.error(`[Firestore] Failed to rename project ${id}:`, e);
+      throw new Error(`Failed to rename project: ${e instanceof Error ? e.message : 'Unknown error'}`);
     }
   }
 
@@ -227,6 +231,11 @@ class FirestoreBackend {
 // Unified Storage Service
 // ============================================================
 
+/**
+ * Unified Storage Service for project persistence.
+ * Automatically uses Firestore when Firebase is configured and user
+ * is authenticated. Falls back to localStorage otherwise.
+ */
 export class StorageService {
   private localBackend = new LocalStorageBackend();
   private firestoreBackend: FirestoreBackend | null = null;
@@ -235,6 +244,8 @@ export class StorageService {
   /**
    * Enable Firestore mode for an authenticated user.
    * Call this after Firebase Auth login.
+   *
+   * @param userId - The Firebase Auth UID, or null to switch back to localStorage
    */
   setUser(userId: string | null): void {
     if (userId && isFirebaseConfigured()) {
@@ -254,6 +265,10 @@ export class StorageService {
 
   // ---- Projects List ----
 
+  /**
+   * Retrieve the list of all projects for the current user.
+   * @returns Array of project metadata, sorted by last modified date
+   */
   async getProjectsList(): Promise<ProjectMetadata[]> {
     if (this._useFirestore && this.firestoreBackend) {
       return this.firestoreBackend.getProjectsList();
@@ -276,6 +291,11 @@ export class StorageService {
 
   // ---- Individual Project ----
 
+  /**
+   * Load full project data by ID.
+   * @param id - The project ID
+   * @returns Project data or null if not found
+   */
   async getProjectData(id: string): Promise<ProjectData | null> {
     if (this._useFirestore && this.firestoreBackend) {
       return this.firestoreBackend.getProjectData(id);

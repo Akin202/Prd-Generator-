@@ -60,6 +60,13 @@ export function useRecording({
       setIsRecording(true);
     } catch (err) { 
       console.error('Microphone access failed:', err);
+      // Surface the error to the user — microphone permission is critical
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      if (errorMessage.includes('NotAllowedError') || errorMessage.includes('Permission denied')) {
+        alert('Microphone access was denied. Please allow microphone access in your browser settings.');
+      } else {
+        alert(`Microphone access failed: ${errorMessage}`);
+      }
     }
   }, [onTranscribe, onTranscriptReady]);
 

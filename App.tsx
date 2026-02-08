@@ -9,9 +9,10 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ChatInterface } from './components/chat/ChatInterface';
 import { PRDPreview } from './components/prd/PRDPreview';
 import { ProjectSidebar } from './components/sidebar/ProjectSidebar';
-import { useAppStore } from './store/useAppStore';
+import { useAppStore } from './stores/useAppStore';
 import { useAgent } from './hooks/useAgent';
 import { useAuth } from './hooks/useAuth';
+import type { Attachment } from './types';
 import { cn } from './utils/cn';
 
 const App: React.FC = () => {
@@ -21,30 +22,28 @@ const App: React.FC = () => {
   // ---- Auth ----
   const { user } = useAuth();
 
-  // ---- Zustand Store ----
-  const {
-    projects,
-    activeProjectId,
-    messages,
-    prdContent,
-    prdHistory,
-    currentVersionIndex,
-    currentPhase,
-    questionCount,
-    isLoading,
-    isSidebarOpen,
-    isPrdOpen,
-    setCurrentUser,
-    initialize,
-    loadProject,
-    createNewProject,
-    deleteProject,
-    renameProject,
-    saveCurrentProject,
-    handleVersionChange,
-    toggleSidebar,
-    togglePrd,
-  } = useAppStore();
+  // ---- Zustand Store (selective subscriptions) ----
+  const projects = useAppStore((s) => s.projects);
+  const activeProjectId = useAppStore((s) => s.activeProjectId);
+  const messages = useAppStore((s) => s.messages);
+  const prdContent = useAppStore((s) => s.prdContent);
+  const prdHistory = useAppStore((s) => s.prdHistory);
+  const currentVersionIndex = useAppStore((s) => s.currentVersionIndex);
+  const currentPhase = useAppStore((s) => s.currentPhase);
+  const questionCount = useAppStore((s) => s.questionCount);
+  const isLoading = useAppStore((s) => s.isLoading);
+  const isSidebarOpen = useAppStore((s) => s.isSidebarOpen);
+  const isPrdOpen = useAppStore((s) => s.isPrdOpen);
+  const setCurrentUser = useAppStore((s) => s.setCurrentUser);
+  const initialize = useAppStore((s) => s.initialize);
+  const loadProject = useAppStore((s) => s.loadProject);
+  const createNewProject = useAppStore((s) => s.createNewProject);
+  const deleteProject = useAppStore((s) => s.deleteProject);
+  const renameProject = useAppStore((s) => s.renameProject);
+  const saveCurrentProject = useAppStore((s) => s.saveCurrentProject);
+  const handleVersionChange = useAppStore((s) => s.handleVersionChange);
+  const toggleSidebar = useAppStore((s) => s.toggleSidebar);
+  const togglePrd = useAppStore((s) => s.togglePrd);
 
   // ---- Agent Hook ----
   const { sendMessage, transcribeAudio, syncAgentFromStore } = useAgent();
@@ -104,7 +103,7 @@ const App: React.FC = () => {
   );
 
   const handleSendMessage = useCallback(
-    async (text: string, attachments: any[]) => {
+    async (text: string, attachments: Attachment[]) => {
       await sendMessage(text, attachments);
     },
     [sendMessage]

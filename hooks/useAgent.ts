@@ -6,7 +6,7 @@
 
 import { useRef, useCallback } from 'react';
 import { AgentService } from '../agent/AgentService';
-import { useAppStore } from '../store/useAppStore';
+import { useAppStore } from '../stores/useAppStore';
 import { queryPRDContext, embedAndStorePRD } from '../services/pineconeService';
 import type { Attachment } from '../types';
 import { Role } from '../types';
@@ -15,7 +15,18 @@ import type { AgentConfig } from '../agent/types';
 export function useAgent() {
   const agentRef = useRef<AgentService | null>(null);
 
-  const store = useAppStore();
+  // Selective subscriptions for store actions used in this hook
+  const setIsLoading = useAppStore((s) => s.setIsLoading);
+  const setMessages = useAppStore((s) => s.setMessages);
+  const appendStreamChunk = useAppStore((s) => s.appendStreamChunk);
+  const setCurrentPhase = useAppStore((s) => s.setCurrentPhase);
+  const setQuestionCount = useAppStore((s) => s.setQuestionCount);
+  const setGeminiHistory = useAppStore((s) => s.setGeminiHistory);
+  const setPrdHistory = useAppStore((s) => s.setPrdHistory);
+  const setCurrentVersionIndex = useAppStore((s) => s.setCurrentVersionIndex);
+  const setPrdContent = useAppStore((s) => s.setPrdContent);
+  const setIsPrdOpen = useAppStore((s) => s.setIsPrdOpen);
+  const saveCurrentProject = useAppStore((s) => s.saveCurrentProject);
 
   // Initialize agent (lazy singleton)
   const getAgent = useCallback((): AgentService => {
@@ -98,7 +109,7 @@ export function useAgent() {
       const state = useAppStore.getState();
 
       // Set loading
-      store.setIsLoading(true);
+      setIsLoading(true);
 
       // Resolve current provider selection from store (picks up mid-session changes)
       const apiKey = resolveApiKey(state.selectedProviderId, state.apiKeys);
@@ -110,7 +121,7 @@ export function useAgent() {
 
       const messagesBeforeSend = [...state.messages, { role: Role.USER, content: userContent }];
       // Add user msg + agent placeholder
-      store.setMessages([...messagesBeforeSend, { role: Role.AGENT, content: '' }]);
+      setMessages([...messagesBeforeSend, { role: Role.AGENT, content: '' }]);
 
       try {
         // Fetch RAG context (async, before streaming)
@@ -127,7 +138,7 @@ export function useAgent() {
         for await (const chunk of stream) {
           if (!chunk.isComplete) {
             fullResponse += chunk.text;
-            store.appendStreamChunk(chunk.text);
+            appendStreamChunk(chunk.text);
           }
         }
 
@@ -135,9 +146,9 @@ export function useAgent() {
         const result = agent.finalizeResponse(text, attachments, fullResponse);
 
         // Update store from agent result
-        store.setCurrentPhase(result.phase);
-        store.setQuestionCount(result.questionCount);
-        store.setGeminiHistory(agent.getHistory());
+        setCurrentPhase(result.phase);
+        setQuestionCount(result.questionCount);
+        setGeminiHistory(agent.getHistory());
 
         if (result.prdContent) {
           // PRD was generated
@@ -148,17 +159,17 @@ export function useAgent() {
           };
           const updatedHistory = [...currentHistory, newVersion];
 
-          store.setPrdHistory(updatedHistory);
-          store.setCurrentVersionIndex(updatedHistory.length - 1);
-          store.setPrdContent(result.prdContent);
-          store.setIsPrdOpen(true);
+          setPrdHistory(updatedHistory);
+          setCurrentVersionIndex(updatedHistory.length - 1);
+          setPrdContent(result.prdContent);
+          setIsPrdOpen(true);
 
           const finalMessages = [
             ...messagesBeforeSend,
             { role: Role.AGENT, content: result.displayText },
           ];
-          store.setMessages(finalMessages);
-          store.saveCurrentProject({
+          setMessages(finalMessages);
+          saveCurrentProject({
             messages: finalMessages,
             prdContent: result.prdContent,
             prdHistory: updatedHistory,
@@ -173,8 +184,9 @@ export function useAgent() {
               industry: projectVision.industry || '',
               stackFrontend: techStack?.frontend || '',
               stackBackend: techStack?.backend || '',
-            }).catch(() => {
-              // Non-critical — don't break the flow
+            }).catch((embedError: unknown) => {
+              // Non-critical — log but don't break the flow
+              console.warn('[useAgent] PRD embedding failed (non-critical):', embedError instanceof Error ? embedError.message : embedError);
             });
           }
         } else {
@@ -183,15 +195,15 @@ export function useAgent() {
             ...messagesBeforeSend,
             { role: Role.AGENT, content: fullResponse },
           ];
-          store.setMessages(finalMessages);
-          store.saveCurrentProject({ messages: finalMessages });
+          setMessages(finalMessages);
+          saveCurrentProject({ messages: finalMessages });
         }
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error('Chat error:', error);
-        const errorMessage = error?.message || 'An unexpected error occurred';
+        const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
 
         if (errorMessage.includes('API key')) {
-          store.setMessages(prev => {
+          setMessages(prev => {
             const updated = [...prev];
             updated[updated.length - 1] = {
               ...updated[updated.length - 1],
@@ -200,7 +212,7 @@ export function useAgent() {
             return updated;
           });
         } else {
-          store.setMessages(prev => {
+          setMessages(prev => {
             const updated = [...prev];
             updated[updated.length - 1] = {
               ...updated[updated.length - 1],
@@ -210,10 +222,10 @@ export function useAgent() {
           });
         }
       } finally {
-        store.setIsLoading(false);
+        setIsLoading(false);
       }
     },
-    [getAgent, store, fetchRAGContext]
+    [getAgent, fetchRAGContext, setIsLoading, setMessages, appendStreamChunk, setCurrentPhase, setQuestionCount, setGeminiHistory, setPrdHistory, setCurrentVersionIndex, setPrdContent, setIsPrdOpen, saveCurrentProject]
   );
 
   // Audio transcription
