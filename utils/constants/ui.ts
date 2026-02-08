@@ -1,33 +1,42 @@
 // ============================================================
-// UI Constants
+// UI Constants — Terminal Forge Design System
 // ============================================================
 
 // Theme Colors
 export const COLORS = {
   primary: {
-    DEFAULT: '#6366f1',
-    hover: '#4f46e5',
-    light: 'rgba(99, 102, 241, 0.1)',
-    shadow: 'rgba(99, 102, 241, 0.3)',
+    DEFAULT: '#00ff88',
+    dim: '#00cc6a',
+    light: 'rgba(0, 255, 136, 0.15)',
+    glow: 'rgba(0, 255, 136, 0.4)',
+    shadow: 'rgba(0, 255, 136, 0.3)',
+  },
+  secondary: {
+    DEFAULT: '#00d4ff',
+    light: 'rgba(0, 212, 255, 0.15)',
   },
   background: {
-    primary: '#0d0d0d',
-    secondary: '#1e1e1e',
-    tertiary: '#18181b',
+    void: '#050505',
+    primary: '#0a0a0f',
+    surface: '#0f1117',
+    card: '#141820',
+    elevated: '#1a1f2e',
   },
   text: {
-    primary: '#ececec',
-    secondary: '#a1a1aa',
-    muted: '#71717a',
+    primary: '#e4e4e7',
+    secondary: '#8b8b9e',
+    muted: '#4a4a5e',
+    code: '#00ff88',
   },
   border: {
-    DEFAULT: 'rgba(255, 255, 255, 0.1)',
-    light: 'rgba(255, 255, 255, 0.05)',
+    DEFAULT: 'rgba(255, 255, 255, 0.08)',
+    light: 'rgba(255, 255, 255, 0.04)',
+    accent: 'rgba(0, 255, 136, 0.3)',
   },
   status: {
-    success: '#22c55e',
-    error: '#ef4444',
-    warning: '#f59e0b',
+    success: '#00ff88',
+    error: '#ff3366',
+    warning: '#ff6b35',
   },
 } as const;
 
@@ -54,31 +63,38 @@ export const UI = {
   },
 } as const;
 
-// Chat Suggestions
+// Chat Suggestions — icons are Lucide icon names resolved in WelcomeScreen
 export const SUGGESTIONS = [
   {
-    icon: '🛡️',
+    icon: 'shield',
     label: 'FinTech App',
     prompt: "I want to build a highly secure FinTech app. Let's start with the core value proposition.",
   },
   {
-    icon: '☁️',
+    icon: 'cloud',
     label: 'Cloud SaaS',
     prompt: 'Help me plan a cloud-native SaaS tool. I want a deep dive into architecture.',
   },
   {
-    icon: '🔌',
+    icon: 'plug',
     label: 'API-First',
     prompt: 'I am building an API-first platform for e-commerce developers.',
   },
   {
-    icon: '🚀',
+    icon: 'rocket',
     label: 'Real-time App',
     prompt: 'Plan a real-time collaboration tool using WebSockets.',
   },
 ] as const;
 
 // Initial Agent Message
-export const INITIAL_MESSAGE = `Greetings. I'm Architect Pro. I specialize in generating high-fidelity technical PRDs that bridge the gap between product vision and engineering execution.
+export const INITIAL_MESSAGE = `> Architect Pro initialized. Terminal Forge v3.2 online.
 
-I will guide you through a strict 10-question discovery process—interrogating your API specifications, security model, infrastructure requirements, and edge case strategies. Tell me about the system you want to build.`;
+I specialize in generating production-grade technical PRDs that bridge the gap between product vision and engineering execution.
+
+I will guide you through a strict 10-question discovery process — interrogating your API specifications, security model, infrastructure requirements, and edge case strategies.
+
+Tell me about the system you want to build.`;
+
+// NOTE: DISCOVERY_CONFIG, FILE_TYPES, PRD_TAGS, API_CONFIG are in ./api.ts
+// NOTE: STORAGE_KEYS is in ./storage.ts

@@ -41,7 +41,7 @@ export const QuickReplies: React.FC<QuickRepliesProps> = ({
         <button
           key={i}
           onClick={() => onSelect(reply)}
-          className="px-4 py-2 bg-white/5 hover:bg-indigo-600/20 border border-white/10 hover:border-indigo-500/50 rounded-full text-xs font-bold text-zinc-300 hover:text-indigo-400 transition-all whitespace-nowrap"
+          className="px-4 py-2 bg-white/[0.03] hover:bg-terminal-green/10 border border-white/[0.06] hover:border-terminal-green/30 rounded-full text-xs font-bold text-zinc-400 hover:text-terminal-green transition-all whitespace-nowrap font-mono"
         >
           {reply}
         </button>

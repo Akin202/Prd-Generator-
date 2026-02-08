@@ -63,7 +63,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       
       <form 
         onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
-        className="relative bg-zinc-800/90 backdrop-blur-xl rounded-[32px] border border-white/10 focus-within:border-indigo-500/50 focus-within:ring-1 focus-within:ring-indigo-500/20 transition-all p-2 shadow-2xl overflow-hidden flex flex-col"
+        className="relative bg-forge-card/90 backdrop-blur-xl rounded-[32px] border border-white/[0.06] focus-within:border-terminal-green/40 focus-within:ring-1 focus-within:ring-terminal-green/20 focus-within:shadow-[0_0_20px_rgba(0,255,136,0.1)] transition-all p-2 shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Attachment Preview */}
         {pendingAttachments.length > 0 && (
@@ -109,8 +109,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               className={cn(
                 'p-3.5 rounded-full transition-all',
                 canSubmit
-                  ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 hover:scale-105 active:scale-95' 
-                  : 'bg-zinc-700/50 text-zinc-500'
+                  ? 'bg-terminal-green text-forge-bg shadow-xl shadow-terminal-green/30 hover:scale-105 active:scale-95' 
+                  : 'bg-forge-elevated text-zinc-600'
               )}
             >
               {isLoading ? (
@@ -133,14 +133,14 @@ interface AttachmentPreviewProps {
 }
 
 const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({ attachments, onRemove }) => (
-  <div className="flex gap-3 p-3 overflow-x-auto border-b border-white/5 mb-2 no-scrollbar">
+    <div className="flex gap-3 p-3 overflow-x-auto border-b border-white/[0.04] mb-2 no-scrollbar">
     {attachments.map((att, i) => (
       <div key={i} className="relative group shrink-0">
-        <div className="w-16 h-16 bg-zinc-900 rounded-2xl overflow-hidden border border-white/5 flex items-center justify-center text-[10px] text-zinc-500 shadow-md">
+        <div className="w-16 h-16 bg-forge-bg rounded-2xl overflow-hidden border border-white/[0.06] flex items-center justify-center text-[10px] text-zinc-500 shadow-md">
           {att.file.type.startsWith('image/') && att.base64 ? (
             <img src={att.base64} className="w-full h-full object-cover" alt="Attachment" />
           ) : (
-            <span className="font-black uppercase tracking-tighter text-indigo-400">
+            <span className="font-black uppercase tracking-tighter text-terminal-green font-mono">
               {att.file.name.split('.').pop()}
             </span>
           )}
@@ -148,7 +148,7 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({ attachments, onRe
         <button 
           type="button"
           onClick={() => onRemove(i)}
-          className="absolute -top-2 -right-2 bg-zinc-900 text-white hover:text-red-400 rounded-full p-1.5 border border-white/10 transition-colors shadow-lg"
+          className="absolute -top-2 -right-2 bg-forge-card text-white hover:text-terminal-red rounded-full p-1.5 border border-white/[0.08] transition-colors shadow-lg"
         >
           <XIcon className="w-3 h-3" />
         </button>

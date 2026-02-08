@@ -67,9 +67,9 @@ export const VisionForm: React.FC<VisionFormProps> = ({ onSubmit, initialVision 
           placeholder="e.g., PayFlow, HealthSync, TaskForge"
           className={cn(
             'w-full px-4 py-3 rounded-xl',
-            'bg-zinc-900/50 border border-zinc-700/50',
+            'bg-forge-input border border-white/[0.06]',
             'text-white placeholder:text-zinc-500',
-            'focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50',
+            'focus:outline-none focus:ring-2 focus:ring-terminal-green/50 focus:border-terminal-green/50',
             'transition-all duration-200'
           )}
         />
@@ -89,8 +89,8 @@ export const VisionForm: React.FC<VisionFormProps> = ({ onSubmit, initialVision 
               className={cn(
                 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200',
                 industry === opt
-                  ? 'bg-indigo-500/20 border border-indigo-500/50 text-indigo-300'
-                  : 'bg-zinc-800/50 border border-zinc-700/30 text-zinc-400 hover:border-zinc-600'
+                  ? 'bg-terminal-green/15 border border-terminal-green/40 text-terminal-green'
+                  : 'bg-forge-card/50 border border-white/[0.06] text-zinc-400 hover:border-white/[0.12]'
               )}
             >
               {opt}
@@ -112,9 +112,9 @@ export const VisionForm: React.FC<VisionFormProps> = ({ onSubmit, initialVision 
           rows={5}
           className={cn(
             'w-full px-4 py-3 rounded-xl resize-none',
-            'bg-zinc-900/50 border border-zinc-700/50',
+            'bg-forge-input border border-white/[0.06]',
             'text-white placeholder:text-zinc-500',
-            'focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50',
+            'focus:outline-none focus:ring-2 focus:ring-terminal-green/50 focus:border-terminal-green/50',
             'transition-all duration-200'
           )}
         />
@@ -130,8 +130,8 @@ export const VisionForm: React.FC<VisionFormProps> = ({ onSubmit, initialVision 
         className={cn(
           'w-full py-3 rounded-xl font-medium transition-all duration-200',
           isValid
-            ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
-            : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+            ? 'bg-terminal-green hover:bg-[#33ff9f] text-forge-bg'
+            : 'bg-forge-card text-zinc-500 cursor-not-allowed'
         )}
       >
         Continue to Tech Stack

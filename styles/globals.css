@@ -1,56 +1,62 @@
 /* ============================================================
    FILE: styles/globals.css
-   Using Tailwind CDN from index.html
+   Terminal Forge Design System
    ============================================================ */
 
 :root {
   /* === BACKGROUNDS === */
-  --bg-void: #0a0a0a;          /* Deepest black - app edges */
-  --bg-primary: #0d0d0d;       /* Main app background */
-  --bg-secondary: #1e1e1e;     /* Chat panel background */
-  --bg-tertiary: #212121;      /* Cards, elevated surfaces */
-  --bg-elevated: #2a2a2a;      /* Hover states, modals */
-  --bg-input: #18181b;         /* Input fields */
+  --bg-void: #050505;
+  --bg-primary: #0a0a0f;
+  --bg-surface: #0f1117;
+  --bg-card: #141820;
+  --bg-elevated: #1a1f2e;
+  --bg-input: #0d0e14;
   
   /* === ACCENT COLORS === */
-  --accent-primary: #6366f1;    /* Indigo - primary actions */
-  --accent-primary-hover: #4f46e5;
-  --accent-primary-muted: rgba(99, 102, 241, 0.15);
-  --accent-primary-glow: rgba(99, 102, 241, 0.4);
+  --accent-green: #00ff88;
+  --accent-green-dim: #00cc6a;
+  --accent-green-muted: rgba(0, 255, 136, 0.15);
+  --accent-green-glow: rgba(0, 255, 136, 0.4);
   
-  --accent-success: #22c55e;    /* Green - success states */
-  --accent-success-muted: rgba(34, 197, 94, 0.15);
+  --accent-cyan: #00d4ff;
+  --accent-cyan-muted: rgba(0, 212, 255, 0.15);
   
-  --accent-danger: #ef4444;     /* Red - errors, recording */
-  --accent-danger-muted: rgba(239, 68, 68, 0.15);
-  --accent-danger-glow: rgba(239, 68, 68, 0.4);
+  --accent-orange: #ff6b35;
+  --accent-orange-muted: rgba(255, 107, 53, 0.15);
   
-  --accent-warning: #f59e0b;    /* Amber - warnings */
+  --accent-purple: #a78bfa;
+  --accent-purple-muted: rgba(167, 139, 250, 0.15);
+
+  --accent-red: #ff3366;
+  --accent-red-muted: rgba(255, 51, 102, 0.15);
+  --accent-red-glow: rgba(255, 51, 102, 0.4);
   
   /* === TEXT COLORS === */
-  --text-primary: #ececec;      /* Primary text */
-  --text-secondary: #a1a1aa;    /* Muted text */
-  --text-tertiary: #71717a;     /* Disabled, hints */
-  --text-inverse: #0d0d0d;      /* Text on light backgrounds */
+  --text-primary: #e4e4e7;
+  --text-secondary: #8b8b9e;
+  --text-tertiary: #4a4a5e;
+  --text-code: #00ff88;
+  --text-inverse: #0a0a0f;
   
   /* === BORDERS === */
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --border-accent: rgba(99, 102, 241, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-accent: rgba(0, 255, 136, 0.3);
   
   /* === SHADOWS === */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.6);
-  --shadow-accent: 0 4px 20px rgba(99, 102, 241, 0.3);
-  --shadow-danger: 0 4px 20px rgba(239, 68, 68, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.7);
+  --shadow-green: 0 4px 20px rgba(0, 255, 136, 0.2);
+  --shadow-cyan: 0 4px 20px rgba(0, 212, 255, 0.2);
+  --shadow-danger: 0 4px 20px rgba(255, 51, 102, 0.3);
   
   /* === GRADIENTS === */
   --gradient-subtle: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
-  --gradient-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  --gradient-green: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+  --gradient-danger: linear-gradient(135deg, #ff3366 0%, #ff6b35 100%);
   
   /* === Z-INDEX === */
   --z-base: 0;
@@ -89,14 +95,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   background-clip: padding-box;
 }
 
@@ -119,6 +125,28 @@ body {
   display: none;
 }
 
+/* Terminal Text Effect */
+.terminal-text {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-green);
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+/* Grid Pattern Background */
+.grid-pattern {
+  background-image: radial-gradient(circle, rgba(0, 255, 136, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Green Glow Effect */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), 0 0 40px rgba(0, 255, 136, 0.1);
+}
+
+.glow-green-text {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -132,12 +160,12 @@ body {
 
 /* Focus Visible */
 *:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-green);
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background-color: var(--accent-primary-muted);
+  background-color: var(--accent-green-muted);
   color: var(--text-primary);
 }

@@ -95,7 +95,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
   }, [input, pendingAttachments, isLoading, isTranscribing, onSendMessage, clearAttachments]);
 
   return (
-    <div className={cn('flex flex-col h-full bg-[#1e1e1e] relative overflow-hidden')}>
+    <div className={cn('flex flex-col h-full bg-forge-surface relative overflow-hidden')}>
       {/* Header */}
       <ChatHeader
         currentPhase={currentPhase}
@@ -113,7 +113,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
       )}
 
       {/* Input Area */}
-      <div className="absolute bottom-0 w-full bg-gradient-to-t from-[#1e1e1e] via-[#1e1e1e] to-transparent pt-20 pb-8 px-6 z-40">
+      <div className="absolute bottom-0 w-full bg-gradient-to-t from-forge-surface via-forge-surface to-transparent pt-20 pb-8 px-6 z-40">
         <div className="mx-auto w-full max-w-3xl">
           {/* Quick Replies */}
           {!isEmpty && !isLoading && (
@@ -145,8 +145,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </div>
 
           {/* Footer Branding */}
-          <div className="mt-3 text-center text-[10px] font-black text-zinc-600 uppercase tracking-[0.3em] opacity-50">
-            Architect Pro • Neural Discovery V3.2
+          <div className="mt-3 text-center text-[10px] font-bold text-zinc-600 uppercase tracking-[0.3em] opacity-50 font-mono">
+            architect pro // terminal forge v3.2
           </div>
         </div>
       </div>

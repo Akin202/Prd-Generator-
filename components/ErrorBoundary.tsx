@@ -63,7 +63,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
             {/* Error Details (collapsible) */}
             {this.state.error && (
-              <details className="text-left bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
+              <details className="text-left bg-forge-surface/50 border border-white/[0.06] rounded-xl p-4">
                 <summary className="text-xs font-medium text-zinc-500 cursor-pointer hover:text-zinc-300 transition-colors">
                   Error details
                 </summary>
@@ -83,14 +83,14 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             <div className="flex items-center justify-center gap-3">
               <button
                 onClick={this.handleReset}
-                className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium text-sm transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 bg-terminal-green hover:bg-[#33ff9f] text-forge-bg rounded-xl font-medium text-sm transition-all"
               >
                 <RotateCcw className="w-4 h-4" />
                 Try Again
               </button>
               <button
                 onClick={this.handleGoHome}
-                className="flex items-center gap-2 px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 rounded-xl font-medium text-sm transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 bg-forge-card hover:bg-forge-elevated border border-white/[0.08] text-zinc-300 rounded-xl font-medium text-sm transition-all"
               >
                 <Home className="w-4 h-4" />
                 Go Home

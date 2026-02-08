@@ -52,7 +52,7 @@ export const UserMenu: React.FC = () => {
             className="w-8 h-8 rounded-lg object-cover"
           />
         ) : (
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-xs font-bold text-white">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-terminal-green to-terminal-cyan flex items-center justify-center text-xs font-bold text-forge-bg">
             {initials}
           </div>
         )}
@@ -69,7 +69,7 @@ export const UserMenu: React.FC = () => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute bottom-full left-0 right-0 mb-1 bg-[#1a1a1c] border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden z-50">
+        <div className="absolute bottom-full left-0 right-0 mb-1 bg-forge-card border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden z-50">
           <div className="p-1">
             <button
               onClick={() => {
@@ -86,7 +86,7 @@ export const UserMenu: React.FC = () => {
                 setIsOpen(false);
                 logout();
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+              className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-terminal-red hover:bg-terminal-red/10 rounded-lg transition-colors"
             >
               <LogOut className="w-4 h-4" />
               Sign Out

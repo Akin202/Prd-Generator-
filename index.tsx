@@ -20,22 +20,24 @@ root.render(
         toastOptions={{
           duration: 4000,
           style: {
-            background: '#18181b',
-            color: '#ececec',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#141820',
+            color: '#e4e4e7',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
             borderRadius: '12px',
             padding: '12px 16px',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '13px',
           },
           success: {
             iconTheme: {
-              primary: '#22c55e',
-              secondary: '#ececec',
+              primary: '#00ff88',
+              secondary: '#0a0a0f',
             },
           },
           error: {
             iconTheme: {
-              primary: '#ef4444',
-              secondary: '#ececec',
+              primary: '#ff3366',
+              secondary: '#e4e4e7',
             },
           },
         }}

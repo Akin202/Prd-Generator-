@@ -1,6 +1,16 @@
 import React from 'react';
+import { Shield, Cloud, Plug, Rocket } from 'lucide-react';
 import { EmptyState } from '../ui/EmptyState';
+import { SpotlightCard } from '../ui/SpotlightCard';
 import { SUGGESTIONS } from '../../utils/constants';
+
+/** Map icon string keys to Lucide components */
+const ICON_MAP: Record<string, React.ReactNode> = {
+  shield: <Shield className="w-5 h-5" />,
+  cloud: <Cloud className="w-5 h-5" />,
+  plug: <Plug className="w-5 h-5" />,
+  rocket: <Rocket className="w-5 h-5" />,
+};
 
 interface WelcomeScreenProps {
   onSelectSuggestion: (prompt: string) => void;
@@ -8,7 +18,7 @@ interface WelcomeScreenProps {
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectSuggestion }) => {
   return (
-    <div className="h-full flex items-center justify-center">
+    <div className="h-full flex items-center justify-center pb-[280px] px-6">
       <EmptyState
         variant="chat"
         title="Software Architect Agent"
@@ -19,7 +29,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectSuggestion
           {SUGGESTIONS.map((s, idx) => (
             <SuggestionCard
               key={idx}
-              icon={s.icon}
+              icon={ICON_MAP[s.icon] || s.icon}
               label={s.label}
               onClick={() => onSelectSuggestion(s.prompt)}
             />
@@ -31,24 +41,26 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectSuggestion
 };
 
 interface SuggestionCardProps {
-  icon: string;
+  icon: React.ReactNode;
   label: string;
   onClick: () => void;
 }
 
 const SuggestionCard: React.FC<SuggestionCardProps> = ({ icon, label, onClick }) => (
-  <button
-    onClick={onClick}
-    className="flex items-center gap-5 p-5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl text-left transition-all group"
-  >
-    <span className="text-3xl bg-zinc-800 p-2 rounded-xl group-hover:scale-110 transition-transform">
-      {icon}
-    </span>
-    <div>
-      <span className="block text-sm font-bold text-white mb-0.5">{label}</span>
-      <span className="block text-[11px] text-zinc-500 font-medium">
-        Click to begin discovery
-      </span>
-    </div>
-  </button>
+  <SpotlightCard className="cursor-pointer" spotlightColor="rgba(0, 255, 136, 0.08)">
+    <button
+      onClick={onClick}
+      className="flex items-center gap-4 p-5 text-left transition-all group w-full"
+    >
+      <div className="w-10 h-10 rounded-xl bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green group-hover:scale-110 group-hover:bg-terminal-green/15 transition-all shrink-0">
+        {icon}
+      </div>
+      <div>
+        <span className="block text-sm font-bold text-white mb-0.5 font-display">{label}</span>
+        <span className="block text-[11px] text-zinc-600 font-mono">
+          {'>'} click to begin discovery
+        </span>
+      </div>
+    </button>
+  </SpotlightCard>
 );

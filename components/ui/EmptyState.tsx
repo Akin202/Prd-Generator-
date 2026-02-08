@@ -22,7 +22,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   const defaultIcon = variant === 'prd' ? (
     <DocumentIcon className="w-10 h-10 text-zinc-700" />
   ) : (
-    <ArchitectureIcon className="w-12 h-12 text-indigo-500" />
+    <ArchitectureIcon className="w-12 h-12 text-terminal-green" />
   );
 
   return (
@@ -34,8 +34,8 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <div className={cn(
         'flex items-center justify-center',
         variant === 'prd' 
-          ? 'w-20 h-20 rounded-3xl bg-zinc-900 border border-zinc-800 shadow-2xl' 
-          : 'p-5 bg-indigo-600/10 border border-indigo-500/20 rounded-3xl'
+          ? 'w-20 h-20 rounded-3xl bg-forge-card border border-forge-elevated shadow-2xl' 
+          : 'p-5 bg-terminal-green/10 border border-terminal-green/20 rounded-3xl'
       )}>
         {icon || defaultIcon}
       </div>

@@ -5,6 +5,7 @@ import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import SettingsPage from './pages/SettingsPage';
 import App from './App';
+import { AppShell } from './components/layout/AppShell';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
@@ -12,34 +13,22 @@ const AppRouter: React.FC = () => {
   return (
     <ErrorBoundary>
       <Routes>
+        {/* Public routes (standalone, no app shell) */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/auth" element={<AuthPage />} />
 
-        {/* Protected app routes */}
+        {/* Protected app routes wrapped in AppShell */}
         <Route
-          path="/app"
           element={
             <ProtectedRoute>
-              <DashboardPage />
+              <AppShell />
             </ProtectedRoute>
           }
-        />
-        <Route
-          path="/app/settings"
-          element={
-            <ProtectedRoute>
-              <SettingsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/app/:projectId"
-          element={
-            <ProtectedRoute>
-              <App />
-            </ProtectedRoute>
-          }
-        />
+        >
+          <Route path="/app" element={<DashboardPage />} />
+          <Route path="/app/settings" element={<SettingsPage />} />
+          <Route path="/app/:projectId" element={<App />} />
+        </Route>
       </Routes>
     </ErrorBoundary>
   );

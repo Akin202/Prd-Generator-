@@ -33,7 +33,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     return (
       <div className={cn(
         sizes[size],
-        'bg-indigo-600/20 text-indigo-400 flex items-center justify-center shrink-0 font-semibold text-sm',
+        'bg-terminal-green/10 text-terminal-green flex items-center justify-center shrink-0 font-semibold text-sm font-mono',
         className
       )}>
         {letter.toUpperCase()}
@@ -45,7 +45,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     return (
       <div className={cn(
         sizes[size],
-        'bg-indigo-600 flex items-center justify-center shrink-0',
+        'bg-terminal-cyan/20 flex items-center justify-center shrink-0',
         className
       )}>
         <svg className={iconSizes[size]} fill="currentColor" viewBox="0 0 24 24">
@@ -59,11 +59,11 @@ export const Avatar: React.FC<AvatarProps> = ({
   return (
     <div className={cn(
       sizes[size],
-      'bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 shadow-lg',
+      'bg-forge-card border border-white/[0.06] flex items-center justify-center shrink-0 shadow-lg',
       isAnimating && 'animate-pulse',
       className
     )}>
-      <LightningIcon className={cn(iconSizes[size], 'text-indigo-500')} />
+      <LightningIcon className={cn(iconSizes[size], 'text-terminal-green')} />
     </div>
   );
 };

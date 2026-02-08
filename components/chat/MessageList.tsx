@@ -13,20 +13,20 @@ interface MessageListProps {
 
 export const MessageList: React.FC<MessageListProps> = ({ messages, isLoading }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({
-        top: scrollRef.current.scrollHeight,
-        behavior: 'smooth',
-      });
-    }
+    // Use a small timeout to ensure DOM has rendered the new content
+    const timer = setTimeout(() => {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 50);
+    return () => clearTimeout(timer);
   }, [messages, isLoading]);
 
   return (
     <div 
       ref={scrollRef}
-      className="flex-1 overflow-y-auto no-scrollbar pt-6 pb-40"
+      className="flex-1 overflow-y-auto no-scrollbar pt-6 pb-[360px]"
     >
       <div className="mx-auto w-full max-w-3xl px-6 space-y-10">
         {messages.map((msg, idx) => (
@@ -39,6 +39,9 @@ export const MessageList: React.FC<MessageListProps> = ({ messages, isLoading })
             <TypingIndicator />
           </div>
         )}
+
+        {/* Scroll sentinel — always at the very bottom of the list */}
+        <div ref={bottomRef} className="h-1" aria-hidden="true" />
       </div>
     </div>
   );
@@ -57,7 +60,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
       isUser ? 'items-end' : 'items-start'
     )}>
       {isUser ? (
-        <div className="bg-indigo-600 text-white px-5 py-3.5 rounded-2xl rounded-tr-none text-[15px] shadow-lg shadow-indigo-600/10 max-w-[90%] whitespace-pre-wrap break-words leading-relaxed overflow-hidden">
+        <div className="bg-terminal-cyan/15 border border-terminal-cyan/20 text-white px-5 py-3.5 rounded-2xl rounded-tr-none text-[15px] shadow-lg max-w-[90%] whitespace-pre-wrap break-words leading-relaxed overflow-hidden">
           {message.content}
         </div>
       ) : (

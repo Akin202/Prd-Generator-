@@ -60,8 +60,8 @@ function OptionCard({
       className={cn(
         'flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-200 w-full',
         selected
-          ? 'bg-indigo-500/15 border border-indigo-500/40 ring-1 ring-indigo-500/20'
-          : 'bg-zinc-900/40 border border-zinc-700/30 hover:border-zinc-600/50'
+          ? 'bg-terminal-green/10 border border-terminal-green/30 ring-1 ring-terminal-green/20'
+          : 'bg-forge-surface/40 border border-white/[0.06] hover:border-white/[0.12]'
       )}
     >
       <span className="text-xl">{option.icon}</span>
@@ -69,7 +69,7 @@ function OptionCard({
         <p
           className={cn(
             'text-sm font-medium',
-            selected ? 'text-indigo-300' : 'text-zinc-300'
+            selected ? 'text-terminal-green' : 'text-zinc-300'
           )}
         >
           {option.label}
@@ -165,7 +165,7 @@ export const TechStackConfig: React.FC<TechStackConfigProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="px-6 py-3 rounded-xl text-sm font-medium text-zinc-400 bg-zinc-800/50 border border-zinc-700/30 hover:bg-zinc-800 transition-all duration-200"
+          className="px-6 py-3 rounded-xl text-sm font-medium text-zinc-400 bg-forge-card/50 border border-white/[0.06] hover:bg-forge-card transition-all duration-200"
         >
           Back
         </button>
@@ -175,8 +175,8 @@ export const TechStackConfig: React.FC<TechStackConfigProps> = ({
           className={cn(
             'flex-1 py-3 rounded-xl font-medium transition-all duration-200',
             isValid
-              ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
-              : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+              ? 'bg-terminal-green hover:bg-[#33ff9f] text-forge-bg'
+              : 'bg-forge-card text-zinc-500 cursor-not-allowed'
           )}
         >
           Start Discovery Chat

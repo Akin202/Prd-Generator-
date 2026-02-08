@@ -26,7 +26,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
 
   return (
     <div className={cn(
-      'flex flex-col shrink-0 border-b border-white/5 bg-[#1e1e1e]/90 backdrop-blur-xl z-30'
+      'flex flex-col shrink-0 border-b border-white/[0.04] bg-forge-surface/90 backdrop-blur-xl z-30'
     )}>
       <div className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-4">
@@ -37,7 +37,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
             <MenuIcon className="w-5 h-5" />
           </button>
           <div className="flex flex-col">
-            <span className="text-white font-semibold text-base">Architect Pro</span>
+            <span className="text-white font-semibold text-base font-display">Architect Pro</span>
             <PhaseIndicator phase={currentPhase} questionCount={questionCount} />
           </div>
         </div>
@@ -65,12 +65,12 @@ const PhaseIndicator: React.FC<PhaseIndicatorProps> = ({ phase, questionCount })
     <div className="flex items-center gap-2">
       <div className={cn(
         'w-1.5 h-1.5 rounded-full',
-        isDiscovery ? 'bg-indigo-500 animate-pulse' : 'bg-green-500'
+        isDiscovery ? 'bg-terminal-green animate-pulse' : 'bg-terminal-cyan'
       )} />
-      <span className="text-[11px] text-zinc-400 font-bold uppercase tracking-widest">
+      <span className="text-[11px] text-zinc-400 font-bold uppercase tracking-widest font-mono">
         {isDiscovery 
-          ? `Consultation Phase: Q${questionCount}/${DISCOVERY_CONFIG.MAX_QUESTIONS}` 
-          : 'Technical Synthesis'}
+          ? `discovery: Q${questionCount}/${DISCOVERY_CONFIG.MAX_QUESTIONS}` 
+          : 'synthesis'}
       </span>
     </div>
   );
@@ -87,11 +87,11 @@ const PrdToggleButton: React.FC<PrdToggleButtonProps> = ({ isPrdOpen, onClick })
     className={cn(
       'flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all border',
       isPrdOpen 
-        ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20' 
-        : 'bg-zinc-800 border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:border-zinc-500'
+        ? 'bg-terminal-green text-forge-bg font-bold shadow-lg shadow-terminal-green/20 border-terminal-green' 
+        : 'bg-forge-card border-white/[0.08] text-zinc-400 hover:text-terminal-green hover:border-terminal-green/30'
     )}
   >
-    {isPrdOpen ? 'VIEW BLUEPRINT' : 'OPEN PRD PANEL'}
+    {isPrdOpen ? 'BLUEPRINT' : 'OPEN PRD'}
   </button>
 );
 
@@ -100,9 +100,9 @@ interface ProgressBarProps {
 }
 
 const ProgressBar: React.FC<ProgressBarProps> = ({ progress }) => (
-  <div className="h-0.5 w-full bg-white/5 relative">
+  <div className="h-0.5 w-full bg-white/[0.04] relative">
     <div 
-      className="absolute top-0 left-0 h-full bg-indigo-500 transition-all duration-700 ease-out shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+      className="absolute top-0 left-0 h-full bg-terminal-green transition-all duration-700 ease-out shadow-[0_0_10px_rgba(0,255,136,0.4)]"
       style={{ width: `${progress}%` }}
     />
   </div>

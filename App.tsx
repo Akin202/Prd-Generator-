@@ -119,9 +119,10 @@ const App: React.FC = () => {
 
   // ---- Render ----
   return (
-    <div className="flex h-screen w-full bg-[#0d0d0d] text-[#ececec] overflow-hidden">
+    <div className="flex h-screen w-full bg-forge-bg text-[#e4e4e7] overflow-hidden">
       <ProjectSidebar
         isOpen={isSidebarOpen}
+        onToggleSidebar={toggleSidebar}
         projects={projects}
         activeProjectId={activeProjectId}
         onSelectProject={handleSelectProject}
@@ -133,7 +134,7 @@ const App: React.FC = () => {
       <main className="flex-1 flex overflow-hidden relative">
         <div
           className={cn(
-            'flex flex-col h-full bg-[#1e1e1e] transition-all duration-300',
+            'flex flex-col h-full bg-forge-surface transition-all duration-300',
             isPrdOpen ? 'flex-1' : 'w-full'
           )}
         >
@@ -155,7 +156,7 @@ const App: React.FC = () => {
         {isPrdOpen && (
           <div
             className={cn(
-              'border-l border-zinc-800 bg-[#0d0d0f]',
+              'border-l border-white/[0.04] bg-forge-bg',
               'w-[450px] lg:w-[500px] xl:w-[700px]',
               'animate-in slide-in-from-right duration-300'
             )}

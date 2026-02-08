@@ -9,43 +9,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: {
-          void: '#0a0a0a',
-          primary: '#0d0d0d',
-          secondary: '#1e1e1e',
-          tertiary: '#212121',
-          elevated: '#2a2a2a',
-          input: '#18181b',
+        terminal: {
+          green: '#00ff88',
+          'green-dim': '#00cc6a',
+          'green-muted': 'rgba(0, 255, 136, 0.15)',
+          'green-glow': 'rgba(0, 255, 136, 0.4)',
+          cyan: '#00d4ff',
+          'cyan-muted': 'rgba(0, 212, 255, 0.15)',
+          orange: '#ff6b35',
+          'orange-muted': 'rgba(255, 107, 53, 0.15)',
+          purple: '#a78bfa',
+          'purple-muted': 'rgba(167, 139, 250, 0.15)',
+          red: '#ff3366',
+          'red-muted': 'rgba(255, 51, 102, 0.15)',
         },
-        accent: {
-          primary: '#6366f1',
-          'primary-hover': '#4f46e5',
-          'primary-muted': 'rgba(99, 102, 241, 0.15)',
-          'primary-glow': 'rgba(99, 102, 241, 0.4)',
-          success: '#22c55e',
-          'success-muted': 'rgba(34, 197, 94, 0.15)',
-          danger: '#ef4444',
-          'danger-muted': 'rgba(239, 68, 68, 0.15)',
-          'danger-glow': 'rgba(239, 68, 68, 0.4)',
-          warning: '#f59e0b',
+        forge: {
+          void: '#050505',
+          bg: '#0a0a0f',
+          surface: '#0f1117',
+          card: '#141820',
+          elevated: '#1a1f2e',
+          input: '#0d0e14',
         },
         text: {
-          primary: '#ececec',
-          secondary: '#a1a1aa',
-          tertiary: '#71717a',
-          inverse: '#0d0d0d',
+          primary: '#e4e4e7',
+          secondary: '#8b8b9e',
+          tertiary: '#4a4a5e',
+          code: '#00ff88',
+          inverse: '#0a0a0f',
         },
         border: {
-          subtle: 'rgba(255, 255, 255, 0.05)',
-          default: 'rgba(255, 255, 255, 0.1)',
-          strong: 'rgba(255, 255, 255, 0.2)',
-          accent: 'rgba(99, 102, 241, 0.5)',
-        }
+          subtle: 'rgba(255, 255, 255, 0.04)',
+          default: 'rgba(255, 255, 255, 0.08)',
+          strong: 'rgba(255, 255, 255, 0.15)',
+          accent: 'rgba(0, 255, 136, 0.3)',
+        },
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', 'monospace'],
-        display: ['Inter', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',
@@ -59,7 +62,11 @@ export default {
         'zoom-out': 'zoomOut 0.2s ease-out',
         'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'bounce-subtle': 'bounceSubtle 1s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite',
+        'glow': 'glowGreen 2s ease-in-out infinite',
+        'typing-cursor': 'typingCursor 1s step-end infinite',
+        'border-beam': 'borderBeam 4s linear infinite',
+        'meteor': 'meteor 5s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -102,9 +109,26 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-3px)' },
         },
-        glow: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.3)' },
-          '50%': { boxShadow: '0 0 30px rgba(99, 102, 241, 0.5)' },
+        glowGreen: {
+          '0%, 100%': { boxShadow: '0 0 20px rgba(0, 255, 136, 0.3)' },
+          '50%': { boxShadow: '0 0 30px rgba(0, 255, 136, 0.5)' },
+        },
+        typingCursor: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
+        borderBeam: {
+          '0%': { offsetDistance: '0%' },
+          '100%': { offsetDistance: '100%' },
+        },
+        meteor: {
+          '0%': { transform: 'rotate(215deg) translateX(0)', opacity: '1' },
+          '70%': { opacity: '1' },
+          '100%': { transform: 'rotate(215deg) translateX(-500px)', opacity: '0' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
       },
     },

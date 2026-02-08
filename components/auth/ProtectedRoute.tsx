@@ -22,10 +22,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   // Show loading state while checking auth
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-[#0d0d0d]">
+      <div className="flex items-center justify-center h-screen bg-forge-bg">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-3 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
-          <p className="text-zinc-500 text-sm">Loading...</p>
+          <div className="w-10 h-10 border-3 border-terminal-green/30 border-t-terminal-green rounded-full animate-spin" />
+          <p className="text-zinc-500 text-sm font-mono">&gt;_ loading...</p>
         </div>
       </div>
     );

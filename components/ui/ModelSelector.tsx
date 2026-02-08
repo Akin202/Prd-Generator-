@@ -6,6 +6,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check, Cpu } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { MODEL_CATALOG, PROVIDER_INFO } from '../../utils/constants/api';
+import { ProviderIcon } from './ProviderIcon';
 import { cn } from '../../utils/cn';
 
 export const ModelSelector: React.FC = () => {
@@ -42,8 +43,8 @@ export const ModelSelector: React.FC = () => {
         className={cn(
           'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all border backdrop-blur-sm',
           isOpen
-            ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300 shadow-lg shadow-indigo-500/10'
-            : 'bg-white/[0.05] border-white/[0.08] text-zinc-400 hover:text-zinc-200 hover:border-zinc-600/50 hover:bg-white/[0.08]'
+            ? 'bg-terminal-green/15 border-terminal-green/30 text-terminal-green shadow-lg shadow-terminal-green/10'
+            : 'bg-white/[0.05] border-white/[0.08] text-zinc-400 hover:text-zinc-200 hover:border-terminal-green/20 hover:bg-white/[0.08]'
         )}
       >
         <Cpu className="w-3.5 h-3.5 shrink-0" />
@@ -52,7 +53,7 @@ export const ModelSelector: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-80 bg-[#18181b]/95 backdrop-blur-xl border border-white/[0.12] rounded-xl shadow-2xl z-50 overflow-hidden ring-1 ring-white/5">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-80 bg-forge-card/95 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl z-50 overflow-hidden ring-1 ring-white/5">
           <div className="max-h-96 overflow-y-auto py-1.5 custom-scrollbar">
             {availableProviders.map(([providerId, providerInfo]) => {
               const models = MODEL_CATALOG[providerId] || [];
@@ -61,7 +62,7 @@ export const ModelSelector: React.FC = () => {
                 <div key={providerId}>
                   {/* Provider Header */}
                   <div className="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500 bg-white/[0.03] flex items-center gap-2 sticky top-0 backdrop-blur-sm border-b border-white/[0.05]">
-                    <span className="text-xs">{providerInfo.icon}</span>
+                    <ProviderIcon providerId={providerId} size={14} />
                     {providerInfo.name}
                   </div>
 
@@ -80,7 +81,7 @@ export const ModelSelector: React.FC = () => {
                         className={cn(
                           'w-full flex items-center gap-3 px-4 py-3 text-left transition-all group',
                           isSelected
-                            ? 'bg-indigo-500/15 text-indigo-200 border-l-2 border-indigo-500'
+                            ? 'bg-terminal-green/10 text-terminal-green border-l-2 border-terminal-green'
                             : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
                         )}
                       >
@@ -95,7 +96,7 @@ export const ModelSelector: React.FC = () => {
                           </p>
                         </div>
                         {isSelected && (
-                          <Check className="w-4 h-4 text-indigo-400 shrink-0 animate-in zoom-in-95" />
+                          <Check className="w-4 h-4 text-terminal-green shrink-0 animate-in zoom-in-95" />
                         )}
                       </button>
                     );

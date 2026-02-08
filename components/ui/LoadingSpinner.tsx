@@ -40,21 +40,21 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 // Typing indicator dots animation
 export const TypingIndicator: React.FC<{ className?: string }> = ({ className }) => (
   <div className={cn('flex gap-2', className)}>
-    <div className="w-2 h-2 bg-indigo-500/50 rounded-full animate-bounce" />
-    <div className="w-2 h-2 bg-indigo-500/50 rounded-full animate-bounce [animation-delay:0.2s]" />
-    <div className="w-2 h-2 bg-indigo-500/50 rounded-full animate-bounce [animation-delay:0.4s]" />
+    <div className="w-2 h-2 bg-terminal-green/50 rounded-full animate-bounce" />
+    <div className="w-2 h-2 bg-terminal-green/50 rounded-full animate-bounce [animation-delay:0.2s]" />
+    <div className="w-2 h-2 bg-terminal-green/50 rounded-full animate-bounce [animation-delay:0.4s]" />
   </div>
 );
 
 // Transcription loading indicator
 export const TranscriptionIndicator: React.FC = () => (
-  <div className="flex items-center gap-3 px-6 py-2.5 bg-indigo-600/10 border border-indigo-500/20 rounded-full w-fit mx-auto shadow-lg shadow-indigo-600/5 animate-in slide-in-from-bottom-2">
+  <div className="flex items-center gap-3 px-6 py-2.5 bg-terminal-green/10 border border-terminal-green/20 rounded-full w-fit mx-auto shadow-lg shadow-terminal-green/5 animate-in slide-in-from-bottom-2">
     <div className="flex gap-1">
-      <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-duration:1s]" />
-      <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-duration:1s] [animation-delay:0.2s]" />
-      <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-duration:1s] [animation-delay:0.4s]" />
+      <div className="w-1.5 h-1.5 bg-terminal-green rounded-full animate-bounce [animation-duration:1s]" />
+      <div className="w-1.5 h-1.5 bg-terminal-green rounded-full animate-bounce [animation-duration:1s] [animation-delay:0.2s]" />
+      <div className="w-1.5 h-1.5 bg-terminal-green rounded-full animate-bounce [animation-duration:1s] [animation-delay:0.4s]" />
     </div>
-    <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-widest">
+    <span className="text-[11px] font-bold text-terminal-green uppercase tracking-widest font-mono">
       Processing Transcription...
     </span>
   </div>

@@ -16,13 +16,13 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props 
 }) => {
-  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0d0d] disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal-green focus-visible:ring-offset-2 focus-visible:ring-offset-forge-bg disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variants = {
-    primary: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/20",
-    secondary: "bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
-    outline: "bg-transparent border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white",
-    danger: "bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-600/20",
+    primary: "bg-terminal-green hover:bg-[#33ff9f] text-forge-bg shadow-lg shadow-terminal-green/20",
+    secondary: "bg-forge-card text-zinc-100 hover:bg-forge-elevated",
+    outline: "bg-transparent border border-white/10 hover:border-terminal-green/30 text-zinc-300 hover:text-white",
+    danger: "bg-terminal-red hover:bg-[#ff4d7a] text-white shadow-lg shadow-terminal-red/20",
     ghost: "bg-transparent text-zinc-400 hover:text-white hover:bg-white/5"
   };
 

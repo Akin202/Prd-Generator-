@@ -47,8 +47,11 @@ export interface ModelOption {
 
 export interface ProviderInfoEntry {
   name: string;
-  icon: string;
+  /** Provider identifier for icon rendering — use ProviderIcon component */
+  iconId: string;
   placeholder: string;
+  /** Brand color for accent */
+  color: string;
 }
 
 /**
@@ -57,23 +60,27 @@ export interface ProviderInfoEntry {
 export const PROVIDER_INFO: Record<string, ProviderInfoEntry> = {
   gemini: {
     name: 'Google Gemini',
-    icon: '✦',
+    iconId: 'gemini',
     placeholder: 'AIza...',
+    color: '#4285F4',
   },
   claude: {
     name: 'Anthropic Claude',
-    icon: '🟠',
+    iconId: 'claude',
     placeholder: 'sk-ant-...',
+    color: '#D97757',
   },
   openai: {
     name: 'OpenAI',
-    icon: '🟢',
+    iconId: 'openai',
     placeholder: 'sk-...',
+    color: '#10A37F',
   },
   grok: {
     name: 'xAI Grok',
-    icon: '🤖',
+    iconId: 'grok',
     placeholder: 'xai-...',
+    color: '#FFFFFF',
   },
 };
 
