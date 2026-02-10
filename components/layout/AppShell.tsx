@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { Outlet, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { Settings, LogOut, Search, ChevronRight } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
-import { useAppStore } from '../../store/useAppStore';
+import { useAppStore } from '../../stores/useAppStore';
 import { cn } from '../../utils/cn';
 
 export const AppShell: React.FC = () => {
@@ -89,6 +89,7 @@ export const AppShell: React.FC = () => {
             <button
               className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-white/[0.03] border border-white/[0.06] rounded-lg text-zinc-500 text-xs font-mono hover:border-terminal-green/20 transition-colors"
               onClick={() => {}}
+              aria-label="Search projects"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search...</span>
@@ -100,7 +101,7 @@ export const AppShell: React.FC = () => {
             <button
               onClick={() => navigate('/app/settings')}
               className="p-2 text-zinc-500 hover:text-terminal-green hover:bg-white/[0.04] rounded-lg transition-all"
-              title="Settings"
+              aria-label="Settings"
             >
               <Settings className="w-4.5 h-4.5" />
             </button>
@@ -113,7 +114,7 @@ export const AppShell: React.FC = () => {
                 <button
                   onClick={handleLogout}
                   className="p-1.5 text-zinc-600 hover:text-terminal-red hover:bg-terminal-red/10 rounded-lg transition-all"
-                  title="Sign out"
+                  aria-label="Sign out"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>

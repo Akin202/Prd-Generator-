@@ -1,15 +1,23 @@
+// 1. React & core libraries
 import React, { useState, useCallback, useMemo } from 'react';
-import { Message, Role } from '../../types';
-import type { Attachment, ConversationPhase } from '../../types';
-import { useRecording, useFileUpload } from '../../hooks';
-import { cn } from '../../utils/cn';
 
+// 3. Internal services, stores, hooks
+import { useRecording, useFileUpload } from '../../hooks';
+
+// 4. Components
 import { ChatHeader } from './ChatHeader';
 import { ChatInput } from './ChatInput';
 import { MessageList } from './MessageList';
 import { QuickReplies } from './QuickReplies';
 import { WelcomeScreen } from './WelcomeScreen';
 import { ModelSelector } from '../ui/ModelSelector';
+
+// 5. Types
+import { Message, Role } from '../../types';
+import type { Attachment, ConversationPhase } from '../../types';
+
+// 6. Utils
+import { cn } from '../../utils/cn';
 
 interface ChatInterfaceProps {
   messages: Message[];

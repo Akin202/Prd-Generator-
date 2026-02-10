@@ -14,8 +14,8 @@ import {
   updateProfile,
   type User,
 } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
-import { isFirebaseConfigured, getFirebaseAuth, getFirebaseDb } from '../services/firebase';
+import { isFirebaseConfigured, getFirebaseAuth } from '../services/firebaseService';
+import { userService } from '../services/userService';
 import type { AuthUser, AuthState } from '../types/auth';
 
 const googleProvider = new GoogleAuthProvider();
@@ -77,26 +77,16 @@ export function useAuth() {
     return () => unsubscribe();
   }, [firebaseAvailable]);
 
-  // ---- Create/update user document in Firestore ----
+  // ---- Create/update user document in Firestore (via service layer) ----
   const ensureUserDoc = useCallback(
     async (user: User) => {
       if (!firebaseAvailable) return;
       try {
-        const db = getFirebaseDb();
-        const userRef = doc(db, 'users', user.uid);
-        const userSnap = await getDoc(userRef);
-
-        if (!userSnap.exists()) {
-          await setDoc(userRef, {
-            email: user.email,
-            displayName: user.displayName || '',
-            photoURL: user.photoURL || '',
-            createdAt: serverTimestamp(),
-            settings: {
-              defaultStack: null,
-            },
-          });
-        }
+        await userService.ensureUserDoc(user.uid, {
+          email: user.email,
+          displayName: user.displayName,
+          photoURL: user.photoURL,
+        });
       } catch (err) {
         console.error('[useAuth] Failed to create user doc:', err);
       }
@@ -130,8 +120,9 @@ export function useAuth() {
           isAuthenticated: true,
           error: null,
         });
-      } catch (err: any) {
-        const message = getAuthErrorMessage(err.code);
+      } catch (err: unknown) {
+        const code = err instanceof Error && 'code' in err ? (err as { code: string }).code : 'unknown';
+        const message = getAuthErrorMessage(code);
         setState(prev => ({ ...prev, isLoading: false, error: message }));
         throw new Error(message);
       }
@@ -159,8 +150,9 @@ export function useAuth() {
           isAuthenticated: true,
           error: null,
         });
-      } catch (err: any) {
-        const message = getAuthErrorMessage(err.code);
+      } catch (err: unknown) {
+        const code = err instanceof Error && 'code' in err ? (err as { code: string }).code : 'unknown';
+        const message = getAuthErrorMessage(code);
         setState(prev => ({ ...prev, isLoading: false, error: message }));
         throw new Error(message);
       }
@@ -188,8 +180,9 @@ export function useAuth() {
         isAuthenticated: true,
         error: null,
       });
-    } catch (err: any) {
-      const message = getAuthErrorMessage(err.code);
+    } catch (err: unknown) {
+      const code = err instanceof Error && 'code' in err ? (err as { code: string }).code : 'unknown';
+      const message = getAuthErrorMessage(code);
       setState(prev => ({ ...prev, isLoading: false, error: message }));
       throw new Error(message);
     }
@@ -208,7 +201,7 @@ export function useAuth() {
         isAuthenticated: false,
         error: null,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('[useAuth] Logout error:', err);
     }
   }, [firebaseAvailable]);

@@ -4,10 +4,16 @@
 // ============================================================
 
 import { httpsCallable } from 'firebase/functions';
-import { isFirebaseConfigured, getFirebaseFunctions } from '../firebase';
+import { isFirebaseConfigured, getFirebaseFunctions } from '../firebaseService';
 import { MODEL_CATALOG } from '../../utils/constants/api';
+import { withRetry } from '../../utils/withRetry';
 import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage } from './types';
 
+/**
+ * Anthropic Claude LLM provider implementation.
+ * Uses Firebase Cloud Function proxy to bypass CORS restrictions.
+ * Supports BYOK (bring your own key) model.
+ */
 export class ClaudeProvider implements LLMProvider {
   id = 'claude';
   name = 'Anthropic Claude';
@@ -33,14 +39,17 @@ export class ClaudeProvider implements LLMProvider {
       // Build messages in Anthropic format
       const anthropicMessages = toAnthropicMessages(history, text, attachments);
 
-      const response = await proxyLLM({
-        provider: 'claude',
-        model,
-        messages: anthropicMessages,
-        systemInstruction,
-        temperature,
-        apiKey,
-      });
+      const response = await withRetry(
+        () => proxyLLM({
+          provider: 'claude',
+          model,
+          messages: anthropicMessages,
+          systemInstruction,
+          temperature,
+          apiKey,
+        }),
+        { maxRetries: 3, timeoutMs: 60000 }
+      );
 
       const result = response.data;
 
@@ -55,9 +64,9 @@ export class ClaudeProvider implements LLMProvider {
         yield { text: result.text, isComplete: false };
       }
       yield { text: '', isComplete: true };
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('[ClaudeProvider] Error:', error);
-      const message = error?.message || 'Failed to reach Claude via proxy.';
+      const message = error instanceof Error ? error.message : 'Failed to reach Claude via proxy.';
       yield { text: `❌ Claude Error: ${message}`, isComplete: true };
     }
   }

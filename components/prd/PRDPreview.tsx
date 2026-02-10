@@ -7,9 +7,15 @@ import { PRDVersion } from '../../types';
 import { cn } from '../../utils/cn';
 import '../../styles/markdown.css';
 
+/** Mermaid library interface for diagram rendering */
+interface MermaidAPI {
+  render: (id: string, code: string) => Promise<{ svg: string }>;
+  initialize: (config: Record<string, unknown>) => void;
+}
+
 declare global {
   interface Window {
-    mermaid: any;
+    mermaid: MermaidAPI | undefined;
   }
 }
 
@@ -224,7 +230,7 @@ export const PRDPreview: React.FC<PRDPreviewProps> = ({
               <ReactMarkdown 
                 remarkPlugins={[remarkGfm]}
                 components={{
-                  code({ node, className, children, ...props }: any) {
+                  code({ className, children, ...props }: React.HTMLAttributes<HTMLElement> & { node?: unknown }) {
                     const match = /language-(\w+)/.exec(className || '');
                     const codeString = String(children).replace(/\n$/, '');
                     if (match && match[1] === 'mermaid') {

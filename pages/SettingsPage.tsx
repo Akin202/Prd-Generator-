@@ -11,7 +11,7 @@ import {
   Save,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
-import { useAppStore } from '../store/useAppStore';
+import { useAppStore } from '../stores/useAppStore';
 import { cn } from '../utils/cn';
 import { MODEL_CATALOG, PROVIDER_INFO } from '../utils/constants/api';
 import { ProviderIcon } from '../components/ui/ProviderIcon';
@@ -132,7 +132,8 @@ const ProfileTab: React.FC<ProfileTabProps> = ({ user, onLogout }) => (
 
 // API Keys Tab
 const ApiKeysTab: React.FC = () => {
-  const { apiKeys, setApiKey } = useAppStore();
+  const apiKeys = useAppStore((s) => s.apiKeys);
+  const setApiKey = useAppStore((s) => s.setApiKey);
   const [visibleKeys, setVisibleKeys] = useState<Record<string, boolean>>({});
   const [saved, setSaved] = useState<string | null>(null);
 
@@ -255,7 +256,10 @@ const ApiKeyInput: React.FC<ApiKeyInputProps> = ({
 
 // Model Preferences Tab
 const ModelPreferencesTab: React.FC = () => {
-  const { selectedProviderId, selectedModelId, setSelectedProvider, apiKeys } = useAppStore();
+  const selectedProviderId = useAppStore((s) => s.selectedProviderId);
+  const selectedModelId = useAppStore((s) => s.selectedModelId);
+  const setSelectedProvider = useAppStore((s) => s.setSelectedProvider);
+  const apiKeys = useAppStore((s) => s.apiKeys);
 
   const currentModels = MODEL_CATALOG[selectedProviderId] || [];
 

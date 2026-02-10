@@ -4,10 +4,16 @@
 // ============================================================
 
 import { httpsCallable } from 'firebase/functions';
-import { isFirebaseConfigured, getFirebaseFunctions } from '../firebase';
+import { isFirebaseConfigured, getFirebaseFunctions } from '../firebaseService';
 import { MODEL_CATALOG } from '../../utils/constants/api';
+import { withRetry } from '../../utils/withRetry';
 import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage } from './types';
 
+/**
+ * OpenAI LLM provider implementation.
+ * Uses Firebase Cloud Function proxy for CORS-safe communication.
+ * Supports BYOK (bring your own key) model.
+ */
 export class OpenAIProvider implements LLMProvider {
   id = 'openai';
   name = 'OpenAI';
@@ -32,14 +38,17 @@ export class OpenAIProvider implements LLMProvider {
 
       const openaiMessages = toOpenAIMessages(history, text, attachments, systemInstruction);
 
-      const response = await proxyLLM({
-        provider: 'openai',
-        model,
-        messages: openaiMessages,
-        systemInstruction,
-        temperature,
-        apiKey,
-      });
+      const response = await withRetry(
+        () => proxyLLM({
+          provider: 'openai',
+          model,
+          messages: openaiMessages,
+          systemInstruction,
+          temperature,
+          apiKey,
+        }),
+        { maxRetries: 3, timeoutMs: 60000 }
+      );
 
       const result = response.data;
 
@@ -52,9 +61,9 @@ export class OpenAIProvider implements LLMProvider {
         yield { text: result.text, isComplete: false };
       }
       yield { text: '', isComplete: true };
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('[OpenAIProvider] Error:', error);
-      const message = error?.message || 'Failed to reach OpenAI via proxy.';
+      const message = error instanceof Error ? error.message : 'Failed to reach OpenAI via proxy.';
       yield { text: `❌ OpenAI Error: ${message}`, isComplete: true };
     }
   }
