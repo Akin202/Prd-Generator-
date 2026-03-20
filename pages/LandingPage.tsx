@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   Zap,
@@ -14,6 +14,8 @@ import {
   Terminal,
   Layers,
   Cpu,
+  Menu,
+  X,
 } from 'lucide-react';
 import { BuildingBlocks } from '../components/3d/BuildingBlocks';
 import { TerminalText } from '../components/ui/TerminalText';
@@ -26,12 +28,20 @@ import { BorderBeam } from '../components/ui/BorderBeam';
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  const scrollToSection = (id: string) => {
+    closeMobileMenu();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const features = [
     {
@@ -120,13 +130,13 @@ const LandingPage: React.FC = () => {
           </div>
           <div className="flex items-center gap-4">
             <button
-              onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => scrollToSection('features')}
               className="hidden md:block px-4 py-2 text-sm font-medium text-zinc-400 hover:text-terminal-green transition-colors font-mono"
             >
               features
             </button>
             <button
-              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => scrollToSection('how-it-works')}
               className="hidden md:block px-4 py-2 text-sm font-medium text-zinc-400 hover:text-terminal-green transition-colors font-mono"
             >
               how_it_works
@@ -141,8 +151,76 @@ const LandingPage: React.FC = () => {
               Launch App
               <ArrowRight className="w-4 h-4" />
             </GlowButton>
+            {/* Hamburger — mobile only */}
+            <button
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden p-2 rounded-lg border border-white/[0.06] bg-forge-card text-zinc-300 hover:text-terminal-green hover:border-terminal-green/30 transition-colors"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <>
+              {/* Backdrop */}
+              <motion.div
+                key="mobile-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 top-[72px] z-40 bg-forge-bg/60 backdrop-blur-sm md:hidden"
+                onClick={closeMobileMenu}
+              />
+
+              {/* Drawer panel */}
+              <motion.div
+                key="mobile-drawer"
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="absolute top-full left-0 right-0 z-50 md:hidden bg-forge-card border-b border-white/[0.06] shadow-2xl"
+              >
+                <nav className="flex flex-col px-6 py-4 gap-1">
+                  <button
+                    onClick={() => scrollToSection('features')}
+                    className="w-full text-left px-4 py-3 rounded-lg text-sm font-mono text-zinc-300 hover:text-terminal-green hover:bg-white/[0.04] transition-colors"
+                  >
+                    &gt;_ features
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('how-it-works')}
+                    className="w-full text-left px-4 py-3 rounded-lg text-sm font-mono text-zinc-300 hover:text-terminal-green hover:bg-white/[0.04] transition-colors"
+                  >
+                    &gt;_ how_it_works
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('demo')}
+                    className="w-full text-left px-4 py-3 rounded-lg text-sm font-mono text-zinc-300 hover:text-terminal-green hover:bg-white/[0.04] transition-colors"
+                  >
+                    &gt;_ demo
+                  </button>
+                  <div className="pt-2 pb-1 border-t border-white/[0.06]">
+                    <button
+                      onClick={() => {
+                        closeMobileMenu();
+                        navigate('/app');
+                      }}
+                      className="w-full mt-2 px-4 py-3 rounded-lg text-sm font-mono font-semibold text-forge-bg bg-terminal-green hover:bg-terminal-green/90 transition-colors shadow-lg shadow-terminal-green/20"
+                    >
+                      Launch App &rarr;
+                    </button>
+                  </div>
+                </nav>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section */}
@@ -342,7 +420,7 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* Live Demo Terminal */}
-      <section className="py-24 px-6 lg:px-8 relative">
+      <section id="demo" className="py-24 px-6 lg:px-8 relative">
         <GridPattern dotColor="rgba(0, 255, 136, 0.04)" />
         <div className="max-w-4xl mx-auto relative">
           <motion.div

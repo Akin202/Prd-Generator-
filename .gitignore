@@ -18,6 +18,9 @@ dist-ssr
 .env.*.local
 functions/.env
 
+# Cursor IDE
+.cursor/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

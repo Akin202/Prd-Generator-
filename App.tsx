@@ -76,6 +76,24 @@ const App: React.FC = () => {
     }
   }, [activeProjectId, syncAgentFromStore]);
 
+  // ---- Body scroll lock when PRD open on mobile ----
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 1023px)');
+    const applyLock = () => {
+      if (isPrdOpen && mediaQuery.matches) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+    applyLock();
+    mediaQuery.addEventListener('change', applyLock);
+    return () => {
+      mediaQuery.removeEventListener('change', applyLock);
+      document.body.style.overflow = '';
+    };
+  }, [isPrdOpen]);
+
   // ---- Handlers ----
   const handleSelectProject = useCallback(
     (id: string) => {
@@ -130,11 +148,11 @@ const App: React.FC = () => {
         onRenameProject={renameProject}
       />
 
-      <main className="flex-1 flex overflow-hidden relative">
+      <main className="flex-1 flex overflow-hidden relative min-w-0">
         <div
           className={cn(
             'flex flex-col h-full bg-forge-surface transition-all duration-300',
-            isPrdOpen ? 'flex-1' : 'w-full'
+            isPrdOpen ? 'flex-1 min-w-0' : 'w-full min-w-0'
           )}
         >
           <ChatInterface
@@ -153,20 +171,30 @@ const App: React.FC = () => {
         </div>
 
         {isPrdOpen && (
-          <div
-            className={cn(
-              'border-l border-white/[0.04] bg-forge-bg',
-              'w-[450px] lg:w-[500px] xl:w-[700px]',
-              'animate-in slide-in-from-right duration-300'
-            )}
-          >
-            <PRDPreview
-              content={prdContent}
-              history={prdHistory}
-              currentIndex={currentVersionIndex}
-              onVersionChange={handleVersionChange}
+          <>
+            {/* Mobile: backdrop (tap to close) */}
+            <div
+              className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+              onClick={togglePrd}
+              aria-hidden="true"
             />
-          </div>
+            <div
+              className={cn(
+                'flex flex-col h-full min-h-0 border-l border-white/[0.04] bg-forge-bg',
+                'animate-in slide-in-from-right duration-300',
+                'fixed inset-0 z-30 lg:relative lg:inset-auto lg:z-0',
+                'lg:flex-shrink-0 lg:min-w-[500px] xl:min-w-[600px]'
+              )}
+            >
+              <PRDPreview
+                content={prdContent}
+                history={prdHistory}
+                currentIndex={currentVersionIndex}
+                onVersionChange={handleVersionChange}
+                onClose={togglePrd}
+              />
+            </div>
+          </>
         )}
       </main>
     </div>

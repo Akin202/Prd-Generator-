@@ -1,16 +1,39 @@
 // ============================================================
 // GeminiProvider — Google Gemini implementation of LLMProvider
-// Refactored from services/geminiApi.ts
+// Supports free tier via Cloud Function fallback when no API key
 // ============================================================
 
 import { GoogleGenAI, type GenerateContentResponse, type Content, type Part } from '@google/genai';
+import { httpsCallable } from 'firebase/functions';
+import { isFirebaseConfigured, getFirebaseFunctions } from '../firebaseService';
 import { MODEL_CATALOG } from '../../utils/constants/api';
-import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage, UnifiedAttachment } from './types';
+import { withRetry } from '../../utils/withRetry';
+import type { LLMProvider, LLMStreamParams, StreamChunk, UnifiedMessage } from './types';
+
+// ---- Free tier types ----
+
+interface FreeGenerateRequest {
+  model: string;
+  messages: Array<{ role: string; content: string }>;
+  systemInstruction: string;
+  temperature: number;
+}
+
+interface FreeGenerateResponse {
+  text?: string;
+  error?: string;
+  freeUsage?: {
+    messagesUsed: number;
+    messagesLimit: number;
+    generationsUsed: number;
+    generationsLimit: number;
+  };
+}
 
 /**
  * Google Gemini LLM provider implementation.
- * Communicates directly with the Gemini API using client-side streaming.
- * Also handles audio transcription via Gemini's multimodal capabilities.
+ * - With API key: direct browser streaming via @google/genai
+ * - Without API key: proxied through freeGenerate Cloud Function (server key, limited usage)
  */
 export class GeminiProvider implements LLMProvider {
   id = 'gemini';
@@ -20,19 +43,22 @@ export class GeminiProvider implements LLMProvider {
   // ---- Streaming Message ----
 
   async *streamMessage(params: LLMStreamParams): AsyncGenerator<StreamChunk> {
-    const { text, attachments, history, systemInstruction, temperature, model, apiKey } = params;
-
-    if (!apiKey) {
-      yield { text: '❌ Gemini API key is not configured. Please add it in Settings > API Keys.', isComplete: true };
+    if (!params.apiKey) {
+      yield* this.streamViaFreeTier(params);
       return;
     }
 
-    const ai = new GoogleGenAI({ apiKey });
+    yield* this.streamDirect(params);
+  }
 
-    // Convert unified history to Gemini's Content[] format
+  // ---- Direct streaming (user's own key) ----
+
+  private async *streamDirect(params: LLMStreamParams): AsyncGenerator<StreamChunk> {
+    const { text, attachments, history, systemInstruction, temperature, model, apiKey } = params;
+
+    const ai = new GoogleGenAI({ apiKey });
     const geminiHistory = toGeminiContents(history);
 
-    // Build user parts
     const userParts: Part[] = [{ text }];
     for (const att of attachments) {
       userParts.push({ inlineData: { data: att.data, mimeType: att.mimeType } });
@@ -45,10 +71,7 @@ export class GeminiProvider implements LLMProvider {
       const responseStream = await ai.models.generateContentStream({
         model,
         contents: sessionContents,
-        config: {
-          systemInstruction,
-          temperature,
-        },
+        config: { systemInstruction, temperature },
       });
 
       for await (const chunk of responseStream) {
@@ -62,12 +85,73 @@ export class GeminiProvider implements LLMProvider {
       console.error('[GeminiProvider] Stream error:', error);
       const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
       if (errorMessage.includes('API key') || errorMessage.includes('API_KEY')) {
+        yield { text: '❌ Gemini API key is missing or invalid. Please check Settings > API Keys.', isComplete: true };
+      } else {
+        yield { text: `Error: ${errorMessage}`, isComplete: true };
+      }
+    }
+  }
+
+  // ---- Free tier (proxied through Cloud Function) ----
+
+  private async *streamViaFreeTier(params: LLMStreamParams): AsyncGenerator<StreamChunk> {
+    const { text, history, systemInstruction, temperature, model } = params;
+
+    if (!isFirebaseConfigured()) {
+      yield {
+        text: '❌ No API key configured and Firebase is not available. Please add a Gemini API key in Settings > API Keys.',
+        isComplete: true,
+      };
+      return;
+    }
+
+    try {
+      const functions = getFirebaseFunctions();
+      const freeGenerate = httpsCallable<FreeGenerateRequest, FreeGenerateResponse>(
+        functions,
+        'freeGenerate'
+      );
+
+      const messages = toFreeMessages(history, text);
+
+      const response = await withRetry(
+        () => freeGenerate({ model, messages, systemInstruction, temperature }),
+        { maxRetries: 2, timeoutMs: 120000 }
+      );
+
+      const result = response.data;
+
+      if (result.error) {
+        yield { text: `⚠️ ${result.error}`, isComplete: true };
+        return;
+      }
+
+      if (result.text) {
+        let output = result.text;
+
+        // Append free usage info
+        if (result.freeUsage) {
+          const remaining = result.freeUsage.generationsLimit - result.freeUsage.generationsUsed;
+          if (remaining > 0) {
+            output += `\n\n---\n*🆓 Free tier: ${remaining} of ${result.freeUsage.generationsLimit} PRD generations remaining*`;
+          }
+        }
+
+        yield { text: output, isComplete: false };
+      }
+
+      yield { text: '', isComplete: true };
+    } catch (error: unknown) {
+      console.error('[GeminiProvider] Free tier error:', error);
+      const message = error instanceof Error ? error.message : 'Free tier request failed.';
+
+      if (message.includes('unauthenticated') || message.includes('UNAUTHENTICATED')) {
         yield {
-          text: '❌ Gemini API key is missing or invalid. Please check Settings > API Keys.',
+          text: '⚠️ **Sign in required** to use the free tier. Please sign in, or add your own Gemini API key in Settings.',
           isComplete: true,
         };
       } else {
-        yield { text: `Error: ${errorMessage}`, isComplete: true };
+        yield { text: `❌ Free tier error: ${message}`, isComplete: true };
       }
     }
   }
@@ -81,7 +165,7 @@ export class GeminiProvider implements LLMProvider {
 
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const audioModel = 'gemini-3-flash-preview'; // Fast model for transcription
+      const audioModel = 'gemini-3-flash-preview';
 
       const response = await ai.models.generateContent({
         model: audioModel,
@@ -96,7 +180,6 @@ export class GeminiProvider implements LLMProvider {
       });
 
       let transcript = response.text || '';
-      // Cleanup preambles
       transcript = transcript.replace(
         /^(Of course!|Sure!|Here is the (verbatim )?transcription of the audio:?|Transcript:?|Here's what I heard:?)\s*/i,
         ''
@@ -116,13 +199,9 @@ export class GeminiProvider implements LLMProvider {
 }
 
 // ============================================================
-// Conversion Helpers: UnifiedMessage <-> Gemini Content
+// Conversion Helpers
 // ============================================================
 
-/**
- * Convert UnifiedMessage[] to Gemini's Content[] format.
- * Drops 'system' messages (Gemini uses systemInstruction config instead).
- */
 function toGeminiContents(messages: UnifiedMessage[]): Content[] {
   return messages
     .filter((m) => m.role !== 'system')
@@ -140,4 +219,20 @@ function toGeminiContents(messages: UnifiedMessage[]): Content[] {
         parts,
       } as Content;
     });
+}
+
+function toFreeMessages(
+  history: UnifiedMessage[],
+  currentText: string
+): Array<{ role: string; content: string }> {
+  const messages = history
+    .filter((m) => m.role !== 'system')
+    .map((msg) => ({
+      role: msg.role === 'assistant' ? 'model' : 'user',
+      content: msg.content,
+    }));
+
+  messages.push({ role: 'user', content: currentText });
+
+  return messages;
 }

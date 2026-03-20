@@ -6,6 +6,8 @@
 import * as functions from 'firebase-functions';
 import OpenAI from 'openai';
 import Anthropic from '@anthropic-ai/sdk';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { checkRateLimit } from './utils/rateLimiter';
 
 // ---- Types ----
 
@@ -59,6 +61,16 @@ export const proxyLLM = functions
         );
       }
 
+      // Rate limiting
+      const { allowed, remaining, resetAt } = await checkRateLimit(context.auth.uid);
+      if (!allowed) {
+        throw new functions.https.HttpsError(
+          'resource-exhausted',
+          `Rate limit exceeded. Max 50 requests per hour. Resets at ${resetAt.toISOString()}.`
+        );
+      }
+      functions.logger.info('Rate limit check passed', { uid: context.auth.uid, remaining });
+
       const { provider, model, messages, systemInstruction, temperature, apiKey } = data;
 
       if (!provider || !['claude', 'openai'].includes(provider)) {
@@ -90,11 +102,25 @@ export const proxyLLM = functions
       });
 
       try {
-        if (provider === 'claude') {
-          return await handleClaude({ model, messages, systemInstruction, temperature: safeTemperature, apiKey });
-        } else {
-          return await handleOpenAI({ model, messages, temperature: safeTemperature, apiKey });
+        const result = provider === 'claude'
+          ? await handleClaude({ model, messages, systemInstruction, temperature: safeTemperature, apiKey })
+          : await handleOpenAI({ model, messages, temperature: safeTemperature, apiKey });
+
+        // Log token usage to Firestore (fire-and-forget)
+        const usage = result.usage;
+        if (usage) {
+          const db = getFirestore();
+          db.collection('tokenUsage').add({
+            uid: context.auth.uid,
+            provider,
+            model,
+            inputTokens: usage.inputTokens,
+            outputTokens: usage.outputTokens,
+            timestamp: FieldValue.serverTimestamp(),
+          }).catch((err: Error) => functions.logger.error('Token logging failed', { error: err.message }));
         }
+
+        return result;
       } catch (error: unknown) {
         const errorMessage = error instanceof Error ? error.message : String(error);
         functions.logger.error('proxyLLM error', {

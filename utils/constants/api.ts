@@ -10,8 +10,15 @@ export const API_CONFIG = {
 
 // Phase Configuration
 export const DISCOVERY_CONFIG = {
+  MIN_QUESTIONS: 6,
   MAX_QUESTIONS: 10,
-  PHASE_TRANSITION_THRESHOLD: 11,
+  PHASE_TRANSITION_THRESHOLD: 10,
+} as const;
+
+// Free Tier Configuration
+export const FREE_TIER_CONFIG = {
+  MAX_GENERATIONS: 3,
+  MAX_MESSAGES: 50,
 } as const;
 
 // PRD Tags

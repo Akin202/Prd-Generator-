@@ -8,6 +8,7 @@ import { DashboardHeader } from '../components/dashboard/DashboardHeader';
 import { DashboardEmptyState } from '../components/dashboard/DashboardEmptyState';
 import { ProjectGrid } from '../components/dashboard/ProjectGrid';
 import { NewProjectModal } from '../components/dashboard/NewProjectModal';
+import { ConfirmDeleteModal } from '../components/modals/ConfirmDeleteModal';
 
 import type { ProjectVision, TechStack } from '../types';
 
@@ -32,6 +33,7 @@ const DashboardPage: React.FC = () => {
   const [pendingVision, setPendingVision] = useState<ProjectVision | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     setCurrentUser(user ?? null);
@@ -56,12 +58,21 @@ const DashboardPage: React.FC = () => {
   const handleDeleteProject = useCallback(
     (id: string, e: React.MouseEvent) => {
       e.stopPropagation();
-      if (window.confirm('Delete this project? This cannot be undone.')) {
-        deleteProject(id);
-      }
+      setPendingDeleteId(id);
     },
-    [deleteProject]
+    []
   );
+
+  const handleConfirmDelete = useCallback(() => {
+    if (pendingDeleteId) {
+      deleteProject(pendingDeleteId);
+    }
+    setPendingDeleteId(null);
+  }, [pendingDeleteId, deleteProject]);
+
+  const handleCancelDelete = useCallback(() => {
+    setPendingDeleteId(null);
+  }, []);
 
   const handleVisionSubmit = useCallback((vision: ProjectVision) => {
     setPendingVision(vision);
@@ -147,6 +158,13 @@ const DashboardPage: React.FC = () => {
         onVisionSubmit={handleVisionSubmit}
         onTechStackSubmit={handleTechStackSubmit}
         onBack={() => setNewProjectStep('vision')}
+      />
+
+      {/* Confirm Delete Modal */}
+      <ConfirmDeleteModal
+        isOpen={pendingDeleteId !== null}
+        onConfirm={handleConfirmDelete}
+        onCancel={handleCancelDelete}
       />
     </main>
   );

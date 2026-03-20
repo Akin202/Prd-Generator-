@@ -165,11 +165,12 @@ export class AgentService {
     this.history.push(userContent);
     this.history.push(modelContent);
 
-    // Update phase/metadata
+    // Update phase/metadata (may strip PRD tags if too early)
     const phaseResult = this.conversationManager.processAgentResponse(fullResponse);
+    const responseToUse = phaseResult.sanitizedText;
 
-    // Parse PRD
-    const parseResult = parsePRDFromResponse(fullResponse);
+    // Parse PRD from the (possibly sanitized) response
+    const parseResult = parsePRDFromResponse(responseToUse);
 
     // If PRD was generated, move to refinement
     if (parseResult.hasPrd && phaseResult.phase === 'drafting') {
@@ -177,7 +178,7 @@ export class AgentService {
     }
 
     return {
-      fullText: fullResponse,
+      fullText: responseToUse,
       displayText: parseResult.displayText,
       prdContent: parseResult.prdContent,
       phase: this.conversationManager.getPhase(),

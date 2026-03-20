@@ -58,7 +58,7 @@ export function useAgent() {
   }, [getAgent]);
 
   /**
-   * Fetch RAG context from Pinecone when in drafting/refinement phase.
+   * Fetch RAG context from Pinecone during late discovery (Q5+), drafting, and refinement.
    * Returns an AgentConfig with ragChunks populated.
    */
   const fetchRAGContext = useCallback(
@@ -66,10 +66,11 @@ export function useAgent() {
       const state = useAppStore.getState();
       const config: AgentConfig = {};
 
-      // Only fetch RAG context during drafting/refinement phases
+      // Fetch RAG context during late discovery (Q5+), drafting, and refinement
       const phase = state.currentPhase;
-      if (phase !== 'drafting' && phase !== 'refinement') {
-        return config;
+      const questionCount = state.questionCount;
+      if (phase === 'discovery' && questionCount < 5) {
+        return config; // Too early for RAG — let discovery flow naturally
       }
 
       try {

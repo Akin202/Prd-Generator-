@@ -26,7 +26,7 @@ export const MessageList: React.FC<MessageListProps> = ({ messages, isLoading })
   return (
     <div 
       ref={scrollRef}
-      className="flex-1 overflow-y-auto no-scrollbar pt-6 pb-[360px]"
+      className="flex-1 overflow-y-auto no-scrollbar pt-6 pb-[260px] sm:pb-[300px] lg:pb-[360px]"
     >
       <div className="mx-auto w-full max-w-3xl px-6 space-y-10">
         {messages.map((msg, idx) => (

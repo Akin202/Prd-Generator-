@@ -40,9 +40,27 @@ service cloud.firestore {
     match /prdVersions/{versionId} {
       allow read: if isAuthenticated()
         && get(/databases/$(database)/documents/projects/$(resource.data.projectId)).data.userId == request.auth.uid;
-      allow create: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && get(/databases/$(database)/documents/projects/$(request.resource.data.projectId)).data.userId == request.auth.uid;
       allow update, delete: if isAuthenticated()
         && get(/databases/$(database)/documents/projects/$(resource.data.projectId)).data.userId == request.auth.uid;
+    }
+
+    // ---- Free Tier Usage (Cloud Functions only, no client access) ----
+    match /freeUsage/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // ---- Rate Limits (Cloud Functions only, no client access) ----
+    match /rateLimits/{uid} {
+      allow read, write: if false;
+    }
+
+    // ---- Token Usage (Cloud Functions only, no client access) ----
+    match /tokenUsage/{docId} {
+      allow read, write: if false;
     }
 
     // Default: deny all

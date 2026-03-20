@@ -18,7 +18,7 @@ interface WelcomeScreenProps {
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectSuggestion }) => {
   return (
-    <div className="h-full flex items-center justify-center pb-[280px] px-6">
+    <div className="h-full flex items-center justify-center pb-[200px] sm:pb-[240px] lg:pb-[280px] px-6">
       <EmptyState
         variant="chat"
         title="Software Architect Agent"

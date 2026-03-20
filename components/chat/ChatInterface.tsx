@@ -121,7 +121,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
       )}
 
       {/* Input Area */}
-      <div className="absolute bottom-0 w-full bg-gradient-to-t from-forge-surface via-forge-surface to-transparent pt-20 pb-8 px-6 z-40">
+      <div className="absolute bottom-0 w-full bg-gradient-to-t from-forge-surface via-forge-surface to-transparent pt-20 pb-safe px-6 z-40">
         <div className="mx-auto w-full max-w-3xl">
           {/* Quick Replies */}
           {!isEmpty && !isLoading && (

@@ -12,6 +12,7 @@ const AuthPage = lazy(() => import('./pages/AuthPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AppPage = lazy(() => import('./App'));
+const SharedPRDPage = lazy(() => import('./pages/SharedPRDPage'));
 
 const AppRouter: React.FC = () => {
   return (
@@ -21,6 +22,7 @@ const AppRouter: React.FC = () => {
           {/* Public routes (standalone, no app shell) */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/shared/:encoded" element={<SharedPRDPage />} />
 
           {/* Protected app routes wrapped in AppShell */}
           <Route

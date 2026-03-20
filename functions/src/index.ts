@@ -10,5 +10,6 @@ admin.initializeApp();
 
 // ---- Export all Cloud Functions ----
 export { proxyLLM } from './proxyLLM';
+export { freeGenerate } from './freeGenerate';
 export { queryPRDContext } from './queryPRDContext';
 export { embedAndStore } from './embedAndStore';

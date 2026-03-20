@@ -8,7 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "setup:pinecone": "node scripts/setup-pinecone.mjs",
-    "deploy:functions": "cd functions && npm run build && firebase deploy --only functions"
+    "deploy:hosting": "npm run build && npx firebase deploy --only hosting",
+    "deploy:functions": "cd functions && npm run build && firebase deploy --only functions",
+    "deploy": "npm run build && npx firebase deploy",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@google/genai": "^1.35.0",
@@ -24,9 +28,11 @@
     "@types/three": "^0.182.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "docx": "^8.5.0",
     "firebase": "^12.9.0",
     "framer-motion": "^12.26.1",
     "lucide-react": "^0.562.0",
+    "lz-string": "^1.5.0",
     "mermaid": "^11.12.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
@@ -43,6 +49,8 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/lz-string": "^1.3.34",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.23",
