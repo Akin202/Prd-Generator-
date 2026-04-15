@@ -2,23 +2,27 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Landing Page', () => {
   test('should load and display the hero section', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'load' });
 
-    // Check page title
     await expect(page).toHaveTitle(/Architect Pro/);
 
-    // Check hero content is visible
-    await expect(page.getByText('Launch App')).toBeVisible();
+    // Lazy-loaded route: wait for primary CTA (nav stays mounted with this label)
+    await expect(page.getByRole('button', { name: /launch app/i }).first()).toBeVisible({
+      timeout: 30_000,
+    });
   });
 
-  test('should navigate to auth page from Launch App button', async ({ page }) => {
-    await page.goto('/');
+  test('should navigate to app or auth from Launch App button', async ({ page }) => {
+    test.setTimeout(90_000);
 
-    // Click the Launch App CTA
-    const launchButton = page.getByRole('link', { name: /launch app/i }).first();
+    await page.goto('/', { waitUntil: 'load' });
+
+    const launchButton = page.getByRole('button', { name: /launch app/i }).first();
+    await expect(launchButton).toBeVisible({ timeout: 30_000 });
     await launchButton.click();
 
-    await expect(page).toHaveURL(/\/auth/);
+    // /app when Firebase is off; /auth when Firebase is on and user is signed out
+    await expect(page).toHaveURL(/\/(app|auth)/, { timeout: 60_000 });
   });
 
   test('should have no console errors', async ({ page }) => {
@@ -29,12 +33,11 @@ test.describe('Landing Page', () => {
       }
     });
 
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'load' });
     await page.waitForLoadState('networkidle');
 
-    // Filter out known third-party errors (e.g., analytics, CDN)
     const appErrors = errors.filter(
-      (e) => !e.includes('favicon') && !e.includes('analytics')
+      (e) => !e.includes('favicon') && !e.includes('analytics'),
     );
     expect(appErrors).toHaveLength(0);
   });

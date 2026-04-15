@@ -18,12 +18,14 @@ import {
   X,
 } from 'lucide-react';
 import { BuildingBlocks } from '../components/3d/BuildingBlocks';
+import { PrdScrollStrip } from '../components/landing/PrdScrollStrip';
 import { TerminalText } from '../components/ui/TerminalText';
 import { GridPattern } from '../components/ui/GridPattern';
 import { ParticleField } from '../components/ui/ParticleField';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { GlowButton } from '../components/ui/GlowButton';
 import { BorderBeam } from '../components/ui/BorderBeam';
+import { cn } from '../utils/cn';
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -121,10 +123,10 @@ const LandingPage: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-terminal-green to-terminal-cyan flex items-center justify-center shadow-lg shadow-terminal-green/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400/90 to-cyan-500/80 flex items-center justify-center shadow-md shadow-black/30">
               <span className="text-forge-bg font-mono font-bold text-sm">{'{ }'}</span>
             </div>
-            <span className="text-xl font-bold font-display bg-gradient-to-r from-terminal-green to-terminal-cyan bg-clip-text text-transparent">
+            <span className="text-xl font-bold font-display bg-gradient-to-r from-emerald-300/95 to-cyan-400/90 bg-clip-text text-transparent">
               Architect Pro
             </span>
           </div>
@@ -147,7 +149,7 @@ const LandingPage: React.FC = () => {
             >
               Sign In
             </button>
-            <GlowButton onClick={() => navigate('/app')} size="sm">
+            <GlowButton glowStyle="soft" onClick={() => navigate('/app')} size="sm">
               Launch App
               <ArrowRight className="w-4 h-4" />
             </GlowButton>
@@ -200,6 +202,12 @@ const LandingPage: React.FC = () => {
                     &gt;_ how_it_works
                   </button>
                   <button
+                    onClick={() => scrollToSection('prd-strip')}
+                    className="w-full text-left px-4 py-3 rounded-lg text-sm font-mono text-zinc-300 hover:text-terminal-green hover:bg-white/[0.04] transition-colors"
+                  >
+                    &gt;_ spec_cards
+                  </button>
+                  <button
                     onClick={() => scrollToSection('demo')}
                     className="w-full text-left px-4 py-3 rounded-lg text-sm font-mono text-zinc-300 hover:text-terminal-green hover:bg-white/[0.04] transition-colors"
                   >
@@ -226,7 +234,7 @@ const LandingPage: React.FC = () => {
       {/* Hero Section */}
       <section className="relative pt-28 pb-20 px-6 lg:px-8 min-h-screen flex items-center overflow-hidden">
         <GridPattern className="opacity-40" />
-        <ParticleField particleCount={15} />
+        <ParticleField particleCount={5} />
 
         <div className="relative max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -236,15 +244,15 @@ const LandingPage: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-terminal-green/10 border border-terminal-green/20 rounded-full mb-6">
-                <span className="w-2 h-2 rounded-full bg-terminal-green animate-pulse" />
-                <span className="text-xs font-mono font-semibold text-terminal-green">AI-Powered PRD Generation</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-400/20 rounded-full mb-6">
+                <span className="w-2 h-2 rounded-full bg-emerald-400/90" />
+                <span className="text-xs font-mono font-semibold text-emerald-400/95">AI-Powered PRD Generation</span>
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-black font-display mb-6 leading-[1.1]">
                 <span className="text-white">Build Your</span>
                 <br />
-                <span className="bg-gradient-to-r from-terminal-green to-terminal-cyan bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-300/95 to-cyan-400/90 bg-clip-text text-transparent">
                   Blueprint,
                 </span>
                 <br />
@@ -268,11 +276,12 @@ const LandingPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <GlowButton onClick={() => navigate('/app')} size="lg">
+                <GlowButton glowStyle="soft" onClick={() => navigate('/app')} size="lg">
                   Start Building
                   <ArrowRight className="w-5 h-5" />
                 </GlowButton>
                 <GlowButton
+                  glowStyle="soft"
                   variant="outline"
                   size="lg"
                   onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
@@ -290,7 +299,7 @@ const LandingPage: React.FC = () => {
                   { value: '100%', label: 'Technical' },
                 ].map((stat, idx) => (
                   <div key={idx} className="text-center">
-                    <div className="text-3xl font-black font-display text-terminal-green glow-green-text mb-1">
+                    <div className="text-3xl font-black font-display text-emerald-400/95 mb-1">
                       {stat.value}
                     </div>
                     <div className="text-xs text-zinc-500 font-mono">{stat.label}</div>
@@ -306,11 +315,20 @@ const LandingPage: React.FC = () => {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="hidden lg:block"
             >
-              <div className="relative w-full h-[500px] rounded-3xl overflow-hidden border border-white/[0.06] bg-forge-card/30">
-                <BuildingBlocks className="w-full h-full" />
-                <div className="absolute bottom-4 left-4 right-4 p-3 bg-forge-bg/80 backdrop-blur-sm border border-white/[0.06] rounded-xl">
+              <div
+                className={cn(
+                  'relative w-full h-[500px] rounded-[2rem] p-3 sm:p-4',
+                  'bg-gradient-to-b from-white/[0.07] to-white/[0.02]',
+                  'border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_28px_56px_rgba(0,0,0,0.4)]',
+                  'backdrop-blur-md',
+                )}
+              >
+                <div className="relative h-full rounded-[1.35rem] overflow-hidden border border-black/25 bg-[#08090e]/85 shadow-[inset_0_0_48px_rgba(0,0,0,0.45)]">
+                  <BuildingBlocks className="w-full h-full min-h-0" />
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 p-3 rounded-xl bg-[#0c0d12]/85 backdrop-blur-md border border-white/[0.06]">
                   <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-                    <span className="w-2 h-2 rounded-full bg-terminal-green animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
                     assembling your app architecture...
                   </div>
                 </div>
@@ -319,6 +337,8 @@ const LandingPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <PrdScrollStrip />
 
       {/* How It Works */}
       <section id="how-it-works" className="py-24 px-6 lg:px-8 relative">
@@ -440,7 +460,7 @@ const LandingPage: React.FC = () => {
             className="relative"
           >
             <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-forge-card">
-              <BorderBeam duration={6} />
+              <BorderBeam duration={9} className="opacity-[0.35]" />
               {/* Terminal Title Bar */}
               <div className="flex items-center gap-2 px-4 py-3 bg-forge-bg/80 border-b border-white/[0.06]">
                 <div className="w-3 h-3 rounded-full bg-terminal-red/60" />
@@ -484,7 +504,7 @@ const LandingPage: React.FC = () => {
             viewport={{ once: true }}
           >
             <div className="relative p-12 rounded-3xl bg-forge-card border border-white/[0.06] text-center overflow-hidden">
-              <BorderBeam colorFrom="#00ff88" colorTo="#00d4ff" duration={5} />
+              <BorderBeam colorFrom="#34d399" colorTo="#22d3ee" duration={8} className="opacity-40" />
               <GridPattern dotColor="rgba(0, 255, 136, 0.06)" fade={false} className="rounded-3xl" />
               <div className="relative z-10">
                 <h2 className="text-4xl md:text-5xl font-bold font-display mb-4">
@@ -493,7 +513,7 @@ const LandingPage: React.FC = () => {
                 <p className="text-lg text-zinc-400 mb-8 max-w-2xl mx-auto">
                   Start creating production-ready technical documentation today. No credit card required.
                 </p>
-                <GlowButton onClick={() => navigate('/app')} size="lg">
+                <GlowButton glowStyle="soft" onClick={() => navigate('/app')} size="lg">
                   Start Building Free
                   <ArrowRight className="w-5 h-5" />
                 </GlowButton>
@@ -534,7 +554,7 @@ const LandingPage: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: scrolled ? 1 : 0 }}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-8 right-8 p-3 bg-terminal-green text-forge-bg rounded-full shadow-lg shadow-terminal-green/30 hover:scale-110 transition-all z-50"
+        className="fixed bottom-8 right-8 p-3 bg-emerald-400 text-forge-bg rounded-full shadow-lg shadow-black/40 hover:scale-110 transition-all z-50 border border-white/10"
         aria-label="Scroll to top"
       >
         <ChevronRight className="w-5 h-5 -rotate-90" />

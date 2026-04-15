@@ -11,6 +11,7 @@
     "deploy:hosting": "npm run build && npx firebase deploy --only hosting",
     "deploy:functions": "cd functions && npm run build && firebase deploy --only functions",
     "deploy": "npm run build && npx firebase deploy",
+    "generate:landing-asset": "node scripts/generate-landing-asset.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

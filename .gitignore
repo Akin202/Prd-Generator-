@@ -18,8 +18,13 @@ dist-ssr
 .env.*.local
 functions/.env
 
-# Cursor IDE
-.cursor/
+# Cursor IDE (keep shared agent skills versioned)
+.cursor/**
+!.cursor/skills/
+!.cursor/skills/**
+
+# Imagen script output (curated PNGs can be added with git add -f if needed)
+public/landing/generated/
 
 # Editor directories and files
 .vscode/*
